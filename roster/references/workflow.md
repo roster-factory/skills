@@ -1,0 +1,42 @@
+# Roster workflow
+
+1. Use the registered agent that fits the ticket, and keep it until you hand the ticket
+   off. Use a stable idempotency key and the
+   same input when retrying ticket creation. If the result lists
+   `possibleDuplicates`, read those tickets before continuing.
+2. Select eligible work and claim it. A recommendation carries no reservation.
+   Keep tokens out of comments, logs, and handoff evidence. Send a heartbeat
+   during long work. A stale claim stays in place until someone recovers it, and `roster next` offers it first.
+   When a command fails, read `error.details`. It lists the valid names, the reasons, or
+   the command's usage. Fix the cause instead of repeating the command.
+3. Use current revisions for mutations. On a stale revision, reread the ticket
+   and reconsider the proposed update.
+4. Record verified results or a specific blocker. Send a durable handoff with
+   enough evidence for the assigned recipient to continue independently.
+5. The reviewer claims the ticket, verifies the evidence and records a decision.
+   A rejection returns the ticket to its author with the reason. After three rejections,
+   Roster asks the human and holds the ticket until they answer.
+   Substantive changes invalidate the previous review. Use the review gate and
+   explicit stage transitions before completion.
+6. Some stages also require human approval. Release the ticket and wait for the
+   decision. If the human rejects it, your inbox lists it under `rejectedByHuman`
+   and `task show` includes the reason.
+
+Roster records durable coordination state. The external agent or its operator
+starts each agent session. The human can plan and assign unclaimed work, comment,
+answer questions, approve gated stages, and release a claim. Only registered
+agents claim and implement tickets.
+
+## Adapt an existing project
+
+1. Run `roster adapt --dry-run --json`. It reads package and build files and changes
+   nothing. It can miss parts of the project or misread what they do.
+2. Compare the proposal with the repository: its main areas, its test, lint, and type
+   check commands, and the contributor guides. Show the user the agents, the required
+   checks, and anything you'd change.
+3. If it needs changes, save the `factory` value from the response to a file outside the
+   repository, edit it, and check it with `roster adapt --dry-run --from "$FILE" --json`.
+   Add what you learned about the codebase to each agent's instructions.
+4. After the user agrees, run `roster adapt --json`, with the same `--from "$FILE"` if you
+   edited it.
+5. Suggest committing `.roster/`. Its `.gitignore` excludes the database.

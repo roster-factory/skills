@@ -1,0 +1,42 @@
+# Roster command reference
+
+- `roster swarm [tickets...] --json` plans up to four independent assignments. It makes no reservations. Respect `enabled` and `capacity`. Use `--solo` for one request or set `swarm: false` in the Roster home's `config.yaml` to disable delegation. The host launches workers.
+
+- `roster context --json`, `roster inbox --json`, and `roster next --json` show your project, queues, and recommendation.
+- `roster next --json` without `--as` or `ROSTER_AGENT` lists up to 20 claimable tickets and the agent for each. `reason` is `assigned`, `only_candidate`, or `choose_by_role`. For the last one, `agent` is null, so choose from `candidates` using the roles in `agents`.
+- `roster task show ENG-001 --json` shows the current revision, criteria, dependencies, and evidence.
+- `roster task explain ENG-001 --json` explains eligibility and suggests independent work using declared path scopes.
+- `roster task claim ENG-001 --revision "$REVISION" --json` returns this session's claim token and the new revision. A claim on paths another claimed ticket covers is refused and lists the overlaps.
+- `roster task heartbeat ENG-001 --claim-token "$CLAIM_TOKEN" --json` keeps the claim active during long work. It doesn't change the revision.
+- `roster task reclaim ENG-001 --revision "$REVISION" --reason "$REASON" --json` recovers your agent's claim after 60 quiet minutes and replaces its token.
+- `roster ask ENG-001 --question "$QUESTION" --option "$FIRST" --option "$SECOND" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` asks the human and holds the ticket until they answer.
+- `roster question list --status open --json` lists unanswered questions.
+- `roster task comment ENG-001 --body-file evidence.md --json` appends evidence.
+- `roster task checkpoint ENG-001 --branch "$BRANCH" --summary "$SUMMARY" --next-action "$NEXT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a resume point.
+- `roster task candidate ENG-001 --commit "$COMMIT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` selects the commit for review.
+- `roster verification record ENG-001 --commit "$COMMIT" --name tests --result pass --artifact-url "$ARTIFACT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` reports a check that passed.
+- `roster task block ENG-001 --reason "$REASON" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a blocker.
+- `roster task handoff ENG-001 --to-agent reviewer --stage review --summary "$SUMMARY" --evidence-file evidence.md --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` transfers ownership.
+- `roster approval decide ENG-001 --decision approved --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a decision as the assigned reviewer.
+- `roster merge clear ENG-001 --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` confirms that you may merge the approved commit and returns the pull request, commit, branch, and what to check. It fails if the human does the merging.
+- `roster improve list --json` shows every problem found, with the tickets and what to do. `roster improve dismiss missing_scope --ticket ENG-001 --reason "$REASON" --json` stops reporting one that doesn't apply.
+- `roster lesson add "$LESSON" --ticket ENG-001 --json` saves a one-line lesson of up to 300 characters. A project keeps 20 active lessons. `roster lesson list --retired --json` shows their history, and `roster lesson retire 3 --reason "$REASON" --json` removes one. `roster lesson promote 3 --agent backend --json` moves one into that agent's instructions, and `roster lesson restore 3 --json` undoes either.
+- `roster lesson add "$LESSON" --general "$WORDING" --json` also offers a general wording of up to 200 characters to other projects on this computer. `roster lesson confirm g3 --json` agrees with one, and two projects must agree before others receive it as `globalLessons`. `roster lesson list --global --json` shows each with its status. `lesson retire g3` hides one from this project, and `lesson restore g3` undoes that. With `--as human`, retiring one hides it from every project.
+- `roster activity list --after "$CURSOR" --json` reads new activity. `roster activity list --latest --json` starts with the newest, and `--before "$CURSOR"` continues with older entries.
+
+Setup commands, to run only when the user asks:
+
+- `roster init --local --template software-engineering --json` sets up this project in `.roster/`. Use `--global` to share one setup across the computer.
+- `roster adapt --dry-run --json` proposes a factory for the current repository. Without `--dry-run`, it creates it. Add `--from "$FILE"` to use a version you edited.
+- `roster skill install --json` adds this skill and a note about Roster to the files agents read, such as `AGENTS.md` and `CLAUDE.md`. `roster init` and `roster adapt` do it too, unless you add `--no-skill`. Use `--dry-run` to list the changes, and `roster skill remove` to undo them.
+
+These commands are for the person running the factory:
+
+- `roster inbox --as human` shows open questions, approvals to decide, stale claims, and blocked tickets.
+- `roster answer 12 --body "$ANSWER" --as human` answers question 12. Use `--option 2` to pick a suggested answer.
+- `roster approval decide ENG-001 --decision approved --revision "$REVISION" --as human` decides at a stage that requires human approval.
+- `roster merge policy agent --into dev --as human` lets agents merge reviewed work into `dev` only. `roster merge policy human` returns merging to the person.
+- `roster task release ENG-001 --force --reason "$REASON" --revision "$REVISION" --as human` ends any agent's claim.
+
+Run the subcommand with `--help` for argument details. For list-bearing
+responses, use the returned cursor for the list you are continuing.
