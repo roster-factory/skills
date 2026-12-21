@@ -1,4 +1,6 @@
-# Roster skills
+<p align="center">
+  <img src=".github/banner.png" alt="Roster skills: teach your coding agent to plan, build, and review with Roster" width="100%">
+</p>
 
 Skills that teach your coding agent to work with [Roster](https://roster.marlonmartin.com),
 the software factory plane your agents run.
@@ -7,11 +9,28 @@ the software factory plane your agents run.
 npx skills add roster-factory/skills
 ```
 
+This works with Cursor, GitHub Copilot, Windsurf, Cline, and the other agents that the
+skills installer supports. With the `roster` command
+installed, `roster skill install --global` sets up Claude Code, Codex, Gemini CLI, OpenCode,
+Amp, and Droid instead.
+
 | Skill                     | What it teaches                                                        |
 | ------------------------- | ---------------------------------------------------------------------- |
 | [roster](roster/SKILL.md) | Plan, implement, and review tickets with claims and verified handoffs. |
 
+## Try it
+
 The skill needs the `roster` command. See the
-[quick start](https://roster.marlonmartin.com/docs/quick-start/) to install it.
+[quick start](https://roster.marlonmartin.com/docs/quick-start/) to install it. Then ask your
+agent:
+
+```text
+Use the roster skill. Create a small example ticket for this project and assign it.
+```
+
+```text
+Use the roster skill. Work on the next ticket and hand it to the reviewer.
+```
 
 This repository is a copy that is updated automatically, so changes made here are overwritten.
+Report problems in [roster-factory/roster](https://github.com/roster-factory/roster/issues).
