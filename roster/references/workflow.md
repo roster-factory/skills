@@ -15,8 +15,8 @@
    enough evidence for the assigned recipient to continue independently. The recipient
    may run in another coding app with none of your context, so name the full commit ID,
    the branch, the worktree path if it isn't the main checkout, and the check commands.
-   Without CI, save each check's output to a file and record its `file://` URL. Don't
-   start a server to share it. The commit must be in the project's repository. If
+   Without CI, save each check's output to a file inside the project, where every app can
+   read it, and record its `file://` URL. Don't start a server to share it. The commit must be in the project's repository. If
    `task candidate` returns a `commit_not_found` warning, commit there, or push or fetch
    the commit into it, before you hand off. Never work around a write-protected `.git` by
    committing in a private clone.

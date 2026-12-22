@@ -14,11 +14,11 @@ recommend when the user has no preference, and what the answer changes.
 ## Coding apps
 
 - **Which coding app will run your agents?** Recommend the one you're running in now, and
-  name it. Any app that runs shell commands works: Claude Code, Codex, Gemini CLI, Cursor,
-  OpenCode, Amp, Droid, and others.
+  name it. Any app that runs shell commands works: Claude Code, Codex, Antigravity CLI,
+  Gemini CLI, Cursor, OpenCode, Amp, Droid, and others.
 - **One app for every role, or a different app per role?** Recommend one app: it can start
   several agents at once on its own, and setup stays simple. Mixing apps suits a user who
-  trusts one app for some work, such as Claude Code for the backend, Gemini CLI for the
+  trusts one app for some work, such as Claude Code for the backend, Antigravity CLI for the
   frontend, and Codex for reviews. A second app as reviewer also gives a truly independent
   check.
 - With one app, the agents are roles inside it, and parallel work starts its own helper
@@ -31,7 +31,7 @@ recommend when the user has no preference, and what the answer changes.
 - Write the app into each agent's instructions, such as "Runs in Codex.", so everyone can
   see who does what.
 - Make sure every chosen app has the skill. `roster skill install --global` covers Claude
-  Code, Codex, Gemini CLI, OpenCode, Amp, and Droid when they're installed. A project setup
+  Code, Codex, Gemini CLI, Antigravity CLI, OpenCode, Amp, and Droid when they're installed. A project setup
   writes the note to `AGENTS.md`, and links `CLAUDE.md` and `GEMINI.md` to it. Other apps use
   `npx skills add roster-factory/skills`.
 
@@ -44,19 +44,27 @@ not signed in, or without a model it may use, can't run its role.
 2. **Signed in, with a working model.** Ask first, because it sends a short prompt and may
    use a little of the user's quota. Then run one tiny prompt that asks for a fixed reply:
 
-   | App         | Installed            | Answers a prompt                     |
-   | ----------- | -------------------- | ------------------------------------ |
-   | Claude Code | `claude --version`   | `claude -p "Reply with OK only."`    |
-   | Codex       | `codex --version`    | `codex exec "Reply with OK only."`   |
-   | Gemini CLI  | `gemini --version`   | `gemini -p "Reply with OK only."`    |
-   | OpenCode    | `opencode --version` | `opencode run "Reply with OK only."` |
+   | App             | Installed            | Answers a prompt                     |
+   | --------------- | -------------------- | ------------------------------------ |
+   | Claude Code     | `claude --version`   | `claude -p "Reply with OK only."`    |
+   | Codex           | `codex --version`    | `codex exec "Reply with OK only."`   |
+   | Antigravity CLI | `agy --version`      | `agy -p "Reply with OK only."`       |
+   | Gemini CLI      | `gemini --version`   | `gemini -p "Reply with OK only."`    |
+   | OpenCode        | `opencode --version` | `opencode run "Reply with OK only."` |
 
    For another app, use its own non-interactive command from its `--help`, or ask the user to
-   open it and confirm it answers. Codex refuses to run outside a Git repository unless you
-   add `--skip-git-repo-check`. Its `workspace-write` sandbox also blocks `.git`, so a Codex
-   builder can't commit. Run it with `--add-dir <repository>/.git`, or approve the write
-   when Codex asks. Pass on any warning an app prints, such as a sign-in that
+   open it and confirm it answers. Pass on any warning an app prints, such as a sign-in that
    ends in a few days, so a long run doesn't stop halfway.
+
+   - **Codex** refuses to run outside a Git repository unless you add
+     `--skip-git-repo-check`. Its `workspace-write` sandbox blocks `.git`, so a Codex builder
+     can't commit. Run it with `--add-dir <repository>/.git`, or approve the write when Codex
+     asks.
+   - **Antigravity CLI** reads the word after `-p` as the prompt, so put its other options
+     before `-p`.
+   - **Gemini CLI** no longer accepts a free Google sign-in. It needs a Gemini API key or a
+     Google Cloud project, and a busy model can leave it retrying with no output. For Google's
+     models on a free account, suggest Antigravity CLI (`agy`) instead.
 
 3. **The model the user wants.** If the user named a model for a role, such as a specific
    Claude or Gemini model, check the app can use it, for example with the app's model option

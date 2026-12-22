@@ -54,6 +54,15 @@ For `action: reclaim` confirm the old session ended and resume from `latestCheck
 On conflict return to the coordinator for replanning. Stay within the assigned scope,
 record evidence, and return the handoff prompt to the coordinator.
 
+Hand finished work to review in this order, using the new `revision` from each result:
+
+1. Commit in the project's repository, then `roster task candidate <ticket> --commit <sha>`.
+2. Run each check the stage requires and record it with `roster verification record <ticket>
+--commit <sha> --name <check> --result pass --artifact-url <url>`. The URL links to the
+   output: a CI run, or a `file://` log saved inside the project, where every app can read it.
+3. `roster task handoff <ticket> --to-agent <reviewer> --stage <review stage> --summary …
+--evidence …`, naming the commit, branch, worktree, and check commands.
+
 Never review or approve work you contributed to, even under another role. The coordinator
 uses `nextStep.prompt` to start an eligible reviewer in a fresh context when delegation
 is enabled and permitted. Otherwise pass it to the user for an independent session.

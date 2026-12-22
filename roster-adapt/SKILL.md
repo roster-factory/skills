@@ -39,7 +39,7 @@ agree. If an answer changes an earlier part, go back to it.
    small project. A reviewer, and a planner if the user describes goals rather than tickets.
 3. **The coding apps.** Which app runs the agents. Recommend the one you're running in now. Ask
    whether they want one app for everything, or a different app per role, such as Claude Code
-   for the backend, Gemini CLI for the frontend, and Codex for reviews. Check that each chosen
+   for the backend, Antigravity CLI for the frontend, and Codex for reviews. Check that each chosen
    app is installed, signed in, and answers with the model the user wants, as in "Check each
    app works" in the `roster-setup` questions. Roster doesn't install apps or models.
 4. **The checks.** Which of the detected checks must pass before review. Only checks that
