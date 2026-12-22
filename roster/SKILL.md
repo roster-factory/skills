@@ -139,6 +139,15 @@ you to use `--allow-overlap`.
 Answers from the human arrive in your inbox. Never act with `--as human`: that identity
 is for the person running the factory, including their answers and approvals.
 
+In plane mode, Roster answers, approves, and unblocks for the human right after your command,
+as the actor `plane`. Your next command can then get `CONFLICT`: read the ticket again and use
+its current revision. Never run `roster plane on`. Only the human turns it on.
+
+When work waits on the human, such as a question, an approval, or a blocker, don't end the
+session. Run `roster wait --json` and act on the events it returns, then wait again with
+`--after` set to the returned `cursor`. On `timedOut`, wait again. A session coordinating
+several agents can use `roster wait --all --json`.
+
 Work within the assigned scope using your own tools. Record verification,
 repository or pull request links, and blockers. Hand off claimed work with
 evidence and the recipient. The recipient independently claims and, if required

@@ -9,6 +9,7 @@
 - `roster task claim ENG-001 --revision "$REVISION" --json` returns this session's claim token and the new revision. A claim on paths another claimed ticket covers is refused and lists the overlaps.
 - `roster task heartbeat ENG-001 --claim-token "$CLAIM_TOKEN" --json` keeps the claim active during long work. It doesn't change the revision.
 - `roster task reclaim ENG-001 --revision "$REVISION" --reason "$REASON" --json` recovers your agent's claim after 60 quiet minutes and replaces its token.
+- `roster wait --json` waits until the human or another agent acts on your work, such as an answer, an approval, or an unblock, and returns `events` and `cursor`. Pass `--after "$CURSOR"` on the next call so nothing is missed. It returns `timedOut: true` with no events after `--timeout` seconds, 540 by default. `--all` waits for everything the human does in the project.
 - `roster ask ENG-001 --question "$QUESTION" --option "$FIRST" --option "$SECOND" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` asks the human and holds the ticket until they answer.
 - `roster question list --status open --json` lists unanswered questions.
 - `roster task comment ENG-001 --body-file evidence.md --json` appends evidence.

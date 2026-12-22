@@ -19,7 +19,7 @@
    Substantive changes invalidate the previous review. Use the review gate and
    explicit stage transitions before completion.
 6. Some stages also require human approval. Release the ticket and wait for the
-   decision. If the human rejects it, your inbox lists it under `rejectedByHuman`
+   decision with `roster wait --json`. If the human rejects it, your inbox lists it under `rejectedByHuman`
    and `task show` includes the reason.
 
 Roster records durable coordination state. The external agent or its operator
