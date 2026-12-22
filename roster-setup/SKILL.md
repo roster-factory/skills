@@ -50,7 +50,8 @@ topic, and how each answer maps to the setup. For fresh software, cover at least
 - Who works on it: just them, or a team.
 - Which coding app runs the agents: the one you're running in, another one, or a different
   app per role, such as Claude Code building the backend, Gemini CLI the frontend, and Codex
-  reviewing.
+  reviewing. Check that each chosen app is installed, signed in, and answers with the model
+  the user wants before you give it a role. See "Check each app works" in the questions.
 - Where Roster keeps its data: in this project, or one place for all their projects.
 - The agents, how strict review is, how many agents work at once, who merges, and plane mode.
 

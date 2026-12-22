@@ -15,7 +15,7 @@
 - `roster task comment ENG-001 --body-file evidence.md --json` appends evidence.
 - `roster task checkpoint ENG-001 --branch "$BRANCH" --summary "$SUMMARY" --next-action "$NEXT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a resume point.
 - `roster task candidate ENG-001 --commit "$COMMIT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` selects the commit for review.
-- `roster verification record ENG-001 --commit "$COMMIT" --name tests --result pass --artifact-url "$ARTIFACT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` reports a check that passed.
+- `roster verification record ENG-001 --commit "$COMMIT" --name tests --result pass --artifact-url "$ARTIFACT" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` reports a check that passed. `$ARTIFACT` links to the output: a CI run, or a `file://` URL for a log saved on this computer.
 - `roster task block ENG-001 --reason "$REASON" --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a blocker.
 - `roster task handoff ENG-001 --to-agent reviewer --stage review --summary "$SUMMARY" --evidence-file evidence.md --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` transfers ownership.
 - `roster approval decide ENG-001 --decision approved --revision "$REVISION" --claim-token "$CLAIM_TOKEN" --json` records a decision as the assigned reviewer.

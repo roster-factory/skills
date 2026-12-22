@@ -25,12 +25,51 @@ recommend when the user has no preference, and what the answer changes.
   agents. With several apps, each role runs in its own app, and an app can't start another
   app's agents. Say so, and tell the user they'll open each app and name its role, such as
   "Use the roster skill. You are the reviewer agent."
+- Roster doesn't install coding apps or models, or sign the user in to them. Before you give
+  an app a role, check every app the user chose, and say what you found. See "Check each app
+  works" below.
 - Write the app into each agent's instructions, such as "Runs in Codex.", so everyone can
   see who does what.
 - Make sure every chosen app has the skill. `roster skill install --global` covers Claude
   Code, Codex, Gemini CLI, OpenCode, Amp, and Droid when they're installed. A project setup
-  writes `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` if it exists, so create `GEMINI.md` first
-  for Gemini CLI. Other apps use `npx skills add roster-factory/skills`.
+  writes the note to `AGENTS.md`, and links `CLAUDE.md` and `GEMINI.md` to it. Other apps use
+  `npx skills add roster-factory/skills`.
+
+## Check each app works
+
+Do this for every app the user picked, whether one app or several. An app that is installed but
+not signed in, or without a model it may use, can't run its role.
+
+1. **Installed.** Run its version command. A missing command means it isn't installed.
+2. **Signed in, with a working model.** Ask first, because it sends a short prompt and may
+   use a little of the user's quota. Then run one tiny prompt that asks for a fixed reply:
+
+   | App         | Installed            | Answers a prompt                     |
+   | ----------- | -------------------- | ------------------------------------ |
+   | Claude Code | `claude --version`   | `claude -p "Reply with OK only."`    |
+   | Codex       | `codex --version`    | `codex exec "Reply with OK only."`   |
+   | Gemini CLI  | `gemini --version`   | `gemini -p "Reply with OK only."`    |
+   | OpenCode    | `opencode --version` | `opencode run "Reply with OK only."` |
+
+   For another app, use its own non-interactive command from its `--help`, or ask the user to
+   open it and confirm it answers. Codex refuses to run outside a Git repository unless you
+   add `--skip-git-repo-check`. Pass on any warning an app prints, such as a sign-in that
+   ends in a few days, so a long run doesn't stop halfway.
+
+3. **The model the user wants.** If the user named a model for a role, such as a specific
+   Claude or Gemini model, check the app can use it, for example with the app's model option
+   on the same prompt. Some models need a paid plan or an API key.
+4. **The same Roster.** With several apps, ask each one to run `roster --version` and
+   `roster status --json` in the project. Each app may start its own shell with its own
+   `PATH`, so one can find an older `roster` that can't read the database. Every app must
+   report the same version and the same factory. If one doesn't, show the user where each
+   copy is (`which -a roster`) and have them remove or update the old one.
+
+Report each app as working, not installed, not signed in, without the model, or using another
+Roster. Don't give a role to an app that failed. Tell the user how to fix it, such as
+installing it or signing in, and offer a working app for that role meanwhile. Check again when
+they say it's fixed. Never ask for or handle API keys or passwords yourself: the user signs in
+within the app.
 
 ## Where Roster keeps its data
 
@@ -105,3 +144,13 @@ These answers aren't part of the factory file. Apply them after `roster adapt`:
 | Plane mode on             | `roster plane on --as human`, or the desktop airplane button |
 | Agent skills for the team | `roster skill install`, then commit the files it lists       |
 | Agents in several apps    | Install the skill in each app, as above                      |
+
+## Hand work between apps
+
+When roles run in different apps, each app works only as its own agents. Tell the user the
+prompt to paste into each app, such as "Use the roster skill. You are the reviewer agent."
+Every handoff must say where the commit is, so another app can find it:
+
+- the full commit ID and branch, and the worktree path if it isn't the main checkout
+- the check output: a CI link, or a `file://` URL of a saved log when there's no CI
+- anything the next agent needs to run, such as the test command

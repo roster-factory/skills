@@ -12,7 +12,11 @@
 3. Use current revisions for mutations. On a stale revision, reread the ticket
    and reconsider the proposed update.
 4. Record verified results or a specific blocker. Send a durable handoff with
-   enough evidence for the assigned recipient to continue independently.
+   enough evidence for the assigned recipient to continue independently. The recipient
+   may run in another coding app with none of your context, so name the full commit ID,
+   the branch, the worktree path if it isn't the main checkout, and the check commands.
+   Without CI, save each check's output to a file and record its `file://` URL. Don't
+   start a server to share it.
 5. The reviewer claims the ticket, verifies the evidence and records a decision.
    A rejection returns the ticket to its author with the reason. After three rejections,
    Roster asks the human and holds the ticket until they answer.
