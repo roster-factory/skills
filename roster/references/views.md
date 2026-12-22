@@ -13,8 +13,8 @@ or count, save a board view. A view is JSON that picks blocks and filters. It ca
    `details.problems` using its `path` and `allowed`, and check again.
 4. Run `roster view add <name> --file <path> --json`. If the view exists, add `--replace`
    only when the user asked to change it.
-5. Tell the user the view's name and title, and that `roster web --view <name>` opens it.
-   A dashboard that is already open shows it in the view menu.
+5. Tell the user the view's name and title, and that they can pick it from the view menu in
+   the Roster desktop app.
 
 To change a view, start from the `view` field of `roster view show <name> --json`, edit
 it, then check it and add it again with `--replace`. To rename a view, change its `title`
