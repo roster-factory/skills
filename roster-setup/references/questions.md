@@ -22,18 +22,23 @@ recommend when the user has no preference, and what the answer changes.
   frontend, and Codex for reviews. A second app as reviewer also gives a truly independent
   check.
 - With one app, the agents are roles inside it, and parallel work starts its own helper
-  agents. With several apps, each role runs in its own app, and an app can't start another
-  app's agents. Say so, and tell the user they'll open each app and name its role, such as
-  "Use the roster skill. You are the reviewer agent."
+  agents. With several apps, most apps can't start another app's agents, so the user opens
+  each app and names its role, such as "Use the roster skill. You are the reviewer agent."
+  Some apps, such as T3 Code, start agents on other providers themselves, like Codex and
+  Claude in one place. With one of those, the user stays in one app: the coordinator starts
+  each role on its provider and passes it `nextStep.prompt`, so nobody pastes prompts.
+- **Models.** Each agent uses its app's default model. Don't ask which model to use. Set or
+  check a model only when the user names one for a role.
 - Roster doesn't install coding apps or models, or sign the user in to them. Before you give
   an app a role, check every app the user chose, and say what you found. See "Check each app
   works" below.
-- Write the app into each agent's instructions, such as "Runs in Codex.", so everyone can
-  see who does what.
+- Write the app into each agent's instructions, such as "Runs in Codex." or "Runs on Codex,
+  started from T3 Code.", so everyone can see who does what. Add a model only if the user
+  chose one.
 - Make sure every chosen app has the skill. `roster skill install --global` covers Claude
-  Code, Codex, Gemini CLI, Antigravity CLI, OpenCode, Amp, and Droid when they're installed. A project setup
-  writes the note to `AGENTS.md`, and links `CLAUDE.md` and `GEMINI.md` to it. Other apps use
-  `npx skills add roster-factory/skills`.
+  Code, Codex, Gemini CLI, Antigravity CLI, OpenCode, Amp, and Droid when they're installed.
+  A project setup writes the note to `AGENTS.md`, and links `CLAUDE.md` and `GEMINI.md` to
+  it. Other apps use `npx skills add roster-factory/skills`.
 
 ## Check each app works
 
@@ -66,9 +71,9 @@ not signed in, or without a model it may use, can't run its role.
      Google Cloud project, and a busy model can leave it retrying with no output. For Google's
      models on a free account, suggest Antigravity CLI (`agy`) instead.
 
-3. **The model the user wants.** If the user named a model for a role, such as a specific
-   Claude or Gemini model, check the app can use it, for example with the app's model option
-   on the same prompt. Some models need a paid plan or an API key.
+3. **The model the user wants.** Skip this unless the user named a model for a role, such as
+   a specific Claude or Gemini model. Then check the app can use it, for example with the
+   app's model option on the same prompt. Some models need a paid plan or an API key.
 4. **The same Roster.** With several apps, ask each one to run `roster --version` and
    `roster status --json` in the project. Each app may start its own shell with its own
    `PATH`, so one can find an older `roster` that can't read the database. Every app must

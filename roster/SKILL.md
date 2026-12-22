@@ -61,8 +61,18 @@ Hand finished work to review in this order, using the new `revision` from each r
    `roster task show`. Record each with `roster verification record` and its `--commit`,
    `--name`, `--result`, and `--artifact-url` options. The URL links to the output: a CI run,
    or a `file://` log saved inside the project, where every app can read it.
-3. `roster task handoff <ticket> --to-agent <reviewer> --stage <review stage> --summary …
---evidence …`, naming the commit, branch, worktree, and check commands.
+3. `roster task handoff` to the reviewer and the review stage, with a summary and evidence
+   that name the commit, branch, worktree, and check commands.
+
+A reviewer works in this order, also using the new `revision` each time:
+
+1. `roster task claim <ticket>`, then read the commit, the evidence, and the acceptance
+   criteria. Run the checks yourself.
+2. `roster approval decide <ticket>` with `--decision approved` or `--decision rejected` and
+   a `--reason`. A rejection returns the ticket to its builder.
+3. After an approval, follow `nextStep.action`. If the work is merged, complete the ticket
+   with `roster task complete`. If a person must merge it, run `roster task block` with that
+   reason, then `roster task release`.
 
 Never review or approve work you contributed to, even under another role. The coordinator
 uses `nextStep.prompt` to start an eligible reviewer in a fresh context when delegation
