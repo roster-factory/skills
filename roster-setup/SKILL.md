@@ -12,12 +12,12 @@ Run these first, and don't ask anything they already answer:
 
 ```sh
 roster doctor --json
-roster context --json
+roster status --json
 ```
 
 - If `roster` is missing, ask before installing it with the command in the
   [quick start](https://roster.marlonmartin.com/docs/quick-start/).
-- If `context` works, Roster is already set up here. Skip to
+- If `status` works, Roster is already set up here. Skip to
   [change an existing setup](#6-change-an-existing-setup).
 
 ## 2. Ask: fresh software, or this repository?
@@ -111,4 +111,5 @@ command:
 | One agent at a time            | Add `swarm: false` to `config.yaml` in the Roster folder from `doctor`    |
 
 A stage must have no tickets in progress to change its review rules. Read
-`roster context --json` again afterwards and confirm the change with the user.
+`roster context --as <agent> --json` again afterwards, with any agent from
+`roster agent list --json`, and confirm the change with the user.

@@ -24,7 +24,7 @@ read the repository yourself as well:
   checks the project really runs.
 - Anything risky: payments, personal data, migrations, deployments.
 
-If `roster context --json` already works, Roster is set up here, and `adapt` can't run again.
+If `roster status --json` already works, Roster is set up here, and `adapt` can't run again.
 Use the `roster-setup` skill to change the setup instead.
 
 ## 2. Confirm, part by part

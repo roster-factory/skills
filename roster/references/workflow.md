@@ -16,7 +16,10 @@
    may run in another coding app with none of your context, so name the full commit ID,
    the branch, the worktree path if it isn't the main checkout, and the check commands.
    Without CI, save each check's output to a file and record its `file://` URL. Don't
-   start a server to share it.
+   start a server to share it. The commit must be in the project's repository. If
+   `task candidate` returns a `commit_not_found` warning, commit there, or push or fetch
+   the commit into it, before you hand off. Never work around a write-protected `.git` by
+   committing in a private clone.
 5. The reviewer claims the ticket, verifies the evidence and records a decision.
    A rejection returns the ticket to its author with the reason. After three rejections,
    Roster asks the human and holds the ticket until they answer.

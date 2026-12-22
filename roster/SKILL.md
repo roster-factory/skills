@@ -49,7 +49,7 @@ and return after that assignment. Never start nested workers.
 ## Worker instructions
 
 Use `--as <agent>` on every command unless `ROSTER_AGENT` already selects it.
-Read `roster context --json` and the assigned ticket. Claim it yourself before edits.
+Read `roster context --as <agent> --json` and the assigned ticket. Claim it yourself before edits.
 For `action: reclaim` confirm the old session ended and resume from `latestCheckpoint`.
 On conflict return to the coordinator for replanning. Stay within the assigned scope,
 record evidence, and return the handoff prompt to the coordinator.
@@ -117,7 +117,7 @@ If Roster isn't set up here, ask the user before running `roster init` or
 `roster adapt`. To adapt an existing project, read
 [adapting a project](references/workflow.md#adapt-an-existing-project).
 
-Use `roster --help` to discover commands and `roster context --json` to read your role
+Use `roster --help` to discover commands and `roster context --as <agent> --json` to read your role
 and the project's workflow. Run `roster doctor --json` to diagnose local storage.
 
 ## Claim and hand off

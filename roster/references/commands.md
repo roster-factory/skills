@@ -2,7 +2,7 @@
 
 - `roster swarm [tickets...] --json` plans every independent assignment it finds, with no fixed limit. Add `--max <count>` when the user sets one. It makes no reservations. Respect `enabled` and `capacity`, which is `null` without a limit. Use `--solo` for one request or set `swarm: false` in the Roster home's `config.yaml` to disable delegation. The host launches workers.
 
-- `roster context --json`, `roster inbox --json`, and `roster next --json` show your project, queues, and recommendation.
+- `roster context --as <agent> --json`, `roster inbox --as <agent> --json`, and `roster next --json` show your project, queues, and recommendation. `context` and `inbox` need `--as` or `ROSTER_AGENT`.
 - `roster next --json` without `--as` or `ROSTER_AGENT` lists up to 20 claimable tickets and the agent for each. `reason` is `assigned`, `only_candidate`, or `choose_by_role`. For the last one, `agent` is null, so choose from `candidates` using the roles in `agents`.
 - `roster task show ENG-001 --json` shows the current revision, criteria, dependencies, and evidence.
 - `roster task explain ENG-001 --json` explains eligibility and suggests independent work using declared path scopes.

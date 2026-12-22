@@ -53,7 +53,9 @@ not signed in, or without a model it may use, can't run its role.
 
    For another app, use its own non-interactive command from its `--help`, or ask the user to
    open it and confirm it answers. Codex refuses to run outside a Git repository unless you
-   add `--skip-git-repo-check`. Pass on any warning an app prints, such as a sign-in that
+   add `--skip-git-repo-check`. Its `workspace-write` sandbox also blocks `.git`, so a Codex
+   builder can't commit. Run it with `--add-dir <repository>/.git`, or approve the write
+   when Codex asks. Pass on any warning an app prints, such as a sign-in that
    ends in a few days, so a long run doesn't stop halfway.
 
 3. **The model the user wants.** If the user named a model for a role, such as a specific
