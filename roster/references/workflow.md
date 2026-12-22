@@ -29,6 +29,9 @@ agents claim and implement tickets.
 
 ## Adapt an existing project
 
+Follow the `roster-adapt` skill when you have it (or `roster skill print roster-adapt`). In
+short:
+
 1. Run `roster adapt --dry-run --json`. It reads package and build files and changes
    nothing. It can miss parts of the project or misread what they do.
 2. Compare the proposal with the repository: its main areas, its test, lint, and type
@@ -36,7 +39,9 @@ agents claim and implement tickets.
    checks, and anything you'd change.
 3. If it needs changes, save the `factory` value from the response to a file outside the
    repository, edit it, and check it with `roster adapt --dry-run --from "$FILE" --json`.
-   Add what you learned about the codebase to each agent's instructions.
+   Add what you learned about the codebase to each agent's instructions. Roster rejects
+   checks, paths, and commands that the repository doesn't have and lists them in
+   `details.problems`. Remove them or use what the dry run found. Never invent them.
 4. After the user agrees, run `roster adapt --json`, with the same `--from "$FILE"` if you
    edited it.
 5. Suggest committing `.roster/`. Its `.gitignore` excludes the database.

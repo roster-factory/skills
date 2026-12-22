@@ -20,6 +20,8 @@ and return after that assignment. Never start nested workers.
    `roster swarm ENG-001 ENG-004 --json`. For a single next ticket take only the first.
    For a feature, restrict work to its tickets. Use the whole queue only for a queue request.
    Respect `ROSTER_AGENT` and pass `--as <agent>` when the user names a role.
+   There is no fixed limit on how many tickets run at once. When the user names one, such as
+   "at most three agents", pass `--max 3`.
 2. If the user says "work solo", "no subagents", or equivalent, add `--solo` for the
    entire request. When `enabled` is false, or the host lacks permission or tools to
    delegate, do the work yourself one ticket at a time. Never start a reviewer in solo
@@ -30,8 +32,9 @@ and return after that assignment. Never start nested workers.
    with `roster task edit` and repeated `--scope` flags before replanning. If an active
    writer has unknown scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
 4. **Launch independent assignments together** using the host's native agents before
-   waiting for any result. Stay within `capacity` across all running workers and the host's
-   limit. For one substantial ticket, use parallel read-only investigations when useful
+   waiting for any result. Launch every selected ticket the host can run at once. When
+   `capacity` is a number, stay within it across all running workers. It is `null` when
+   the user set no limit, so only the host's own limit applies. For one substantial ticket, use parallel read-only investigations when useful
    (for example, trace the failing path and identify missing tests). Keep one owner for
    changes and claims. Helpers never claim, edit, or review their own work.
 5. Give each worker the project, checkout and base revision, ticket key, role, allowed

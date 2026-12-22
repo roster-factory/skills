@@ -14,15 +14,21 @@ skills installer supports. With the `roster` command
 installed, `roster skill install --global` sets up Claude Code, Codex, Gemini CLI, OpenCode,
 Amp, and Droid instead.
 
-| Skill                     | What it teaches                                                        |
-| ------------------------- | ---------------------------------------------------------------------- |
-| [roster](roster/SKILL.md) | Plan, implement, and review tickets with claims and verified handoffs. |
+| Skill                                 | What it teaches                                                        |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| [roster](roster/SKILL.md)             | Plan, implement, and review tickets with claims and verified handoffs. |
+| [roster-setup](roster-setup/SKILL.md) | Interview you, one question at a time, and set Roster up to fit you.   |
+| [roster-adapt](roster-adapt/SKILL.md) | Fit Roster to an existing repository, confirming each part with you.   |
 
 ## Try it
 
 The skill needs the `roster` command. See the
 [quick start](https://roster.marlonmartin.com/docs/quick-start/) to install it. Then ask your
 agent:
+
+```text
+Use the roster-setup skill. Set up Roster for this project.
+```
 
 ```text
 Use the roster skill. Create a small example ticket for this project and assign it.
