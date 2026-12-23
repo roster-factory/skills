@@ -38,6 +38,8 @@ from the project directory with `--json`, and read each reply before the next st
    ```
 
 3. Order only what must wait: `roster task depend ENG-004 --on ENG-003 --revision "$REVISION"`.
+   When a person merges every pull request and branches stack, add `--until approved`: the
+   next ticket starts once the one below passes review. Never drop a dependency to skip a merge.
    Link related or duplicate work without ordering it:
    `roster task relate ENG-005 ENG-002 --kind relates`.
 4. Check the plan: `roster swarm --json` should list the tickets that can start together. If it

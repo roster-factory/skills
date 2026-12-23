@@ -115,7 +115,8 @@ Merging follows the project's `mergePolicy` in `roster context`:
 - `human`: never merge. Block the approved ticket with that reason and continue.
 - `agent`: after the approval, the session holding the claim runs `roster merge clear`.
   Check everything in `confirmFirst`, then merge exactly that commit into that branch with
-  the repository's merge method. Wait for CI if it is still running. Never bypass a check or
+  the repository's merge method. When `pullRequest` is null, the repository has no remote:
+  merge in the repository itself, as `command` shows. Wait for CI if it is still running. Never bypass a check or
   a protection rule. If it can't merge, hand the ticket back to its author.
 
 Ask with `roster ask`, which holds only that ticket. Then continue with other tickets. The
