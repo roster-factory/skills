@@ -82,10 +82,16 @@ instructions, and set the review rules.
 ## 5. Settings for the person, and the first tickets
 
 Some settings belong to the person, so Roster accepts them only with `--as human`: turning on
-plane mode, letting agents merge, and removing or loosening a review rule. Run such a command
+plane mode, letting agents merge, removing or loosening a review rule, and changing the user's
+own rules. Run such a command
 only when the user has said yes to that exact command in this conversation. Otherwise give
 them the command to run, or point them to the airplane button in the desktop app for plane
 mode.
+
+If the user states a standing preference for the agents, such as "ask before changing the
+public API", offer to keep it as a rule: `roster rule add "<one line>" --as human --json`, with
+`--role`, `--type`, or `--topic` when it only applies to some work, and `--global` for every
+project. Agents read the rules that fit them and can't change them.
 
 For fresh software, offer to turn what they told you into the first tickets in Backlog, with
 the planning agent: `roster task create "<title>" --stage backlog --as <planner> --json`.
@@ -110,6 +116,8 @@ command:
 | Let agents merge               | `roster merge policy agent --into <branch> --as human`                    |
 | Turn plane mode on or off      | `roster plane on --as human` or `roster plane off`                        |
 | One agent at a time            | Add `swarm: false` to `config.yaml` in the Roster folder from `doctor`    |
+| Keep a rule for the agents     | `roster rule add "<one line>" --as human`                                 |
+| Drop a rule                    | `roster rule retire <id> --reason "<why>" --as human`                     |
 
 A stage must have no tickets in progress to change its review rules. Read
 `roster context --as <agent> --json` again afterwards, with any agent from

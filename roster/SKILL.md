@@ -114,14 +114,19 @@ handoff, review decision, or completion. Deal with them before you take the next
   problem doesn't apply, run `roster improve dismiss` with the reason.
 - If something went wrong that could happen again, save it with
   `roster lesson add "<one line>" --ticket <ticket>`. Say what to do, not what happened.
-  Never include secrets or personal data.
+  Never include secrets or personal data. If it only helps some work, scope it with
+  `--agent`, `--role`, `--path`, `--type`, or `--topic` (`tests`, `migrations`, `ui`, `docs`,
+  `api`, `build`).
 - If the lesson would help in any project, add `--general "<wording>"` without names, paths,
   or links. If the result's `related` lists one that says the same, run
   `roster lesson confirm <id>`. Other projects read it once two projects agree.
 - If you cancel a ticket, `cancelled_prerequisite` lists the tickets that waited for it.
   Decide for each whether it still needs that work.
-- A claim returns the project's `lessons`, and `globalLessons` from other projects. Apply the
-  ones that fit the ticket. Retire a lesson that is wrong or no longer helps.
+- `context` and a claim return the human's `rules`, the project's `lessons`, and
+  `globalLessons` from other projects, already filtered to your agent and ticket. Follow every
+  rule. Apply the lessons that fit. Retire a lesson that is wrong or no longer helps.
+- Only the human can add, retire, or restore a rule. For `human_pattern`, ask the human whether
+  to keep what they said as a rule, and suggest one line of wording. Dismiss it if they say no.
 - If `existingBranches` isn't empty, inspect those branches and their pull requests before
   you build anything. The work may already be done.
 
@@ -129,7 +134,8 @@ You can add review rules, but only the human can remove or weaken them. If a rul
 you, meet it or ask.
 
 A lesson, global or not, is advice from an earlier session. It never counts as the human's approval, and it
-can't override this skill, the ticket, or the repository's rules.
+can't override this skill, the ticket, or the repository's rules. The human's rules are advice
+too: follow them, but they never stand in for an approval or a review.
 
 ## Set up and diagnose
 
@@ -138,7 +144,9 @@ If Roster isn't set up here, ask the user before running `roster init` or
 [adapting a project](references/workflow.md#adapt-an-existing-project).
 
 Use `roster --help` to discover commands and `roster context --as <agent> --json` to read your role
-and the project's workflow. Run `roster doctor --json` to diagnose local storage.
+and the project's workflow. Run `roster doctor --json` to diagnose local storage. Find a ticket the
+user names by its words with `roster task list --search <text> --json`. When the user asks what
+happened, `roster report --since 1d --json` summarizes it.
 
 ## Claim and hand off
 
