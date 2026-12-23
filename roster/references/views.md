@@ -21,5 +21,5 @@ it, then check it and add it again with `--replace`. To rename a view, change it
 and keep its `name`, which identifies it. To begin from the built-in board, run
 `roster view clone board <name> --json`. Never edit or remove `board`. Remove a view only
 when the user asks: `roster view remove <name> --json`. Use `roster view list --json` to
-see every view and whether it is valid. New factories come with `review-queue` and
-`agents-at-work`, so check the list before you make a view that repeats one.
+see every view and whether it is valid, and check the list before you make a view that
+repeats one.

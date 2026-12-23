@@ -126,7 +126,10 @@ handoff, review decision, or completion. Deal with them before you take the next
   `globalLessons` from other projects, already filtered to your agent and ticket. Follow every
   rule. Apply the lessons that fit. Retire a lesson that is wrong or no longer helps.
 - Only the human can add, retire, or restore a rule. For `human_pattern`, ask the human whether
-  to keep what they said as a rule, and suggest one line of wording. Dismiss it if they say no.
+  to keep what they said as a rule, and suggest one line of wording. `roster rule add --pattern
+<n> --as human` keeps item n's own words. Dismiss it if they say no.
+- For `lesson_not_working`, the lesson didn't stop the mistake. Reword it to say exactly what to
+  do, widen its scope if the agent that erred didn't get it, or suggest a rule to the human.
 - If `existingBranches` isn't empty, inspect those branches and their pull requests before
   you build anything. The work may already be done.
 
