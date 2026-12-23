@@ -80,6 +80,20 @@ Never review or approve work you contributed to, even under another role. The co
 uses `nextStep.prompt` to start an eligible reviewer in a fresh context when delegation
 is enabled and permitted. Otherwise pass it to the user for an independent session.
 
+## Stop when asked
+
+When the person tells you to stop, end the work in Roster too, before you end any worker,
+so the board stops showing it as in progress:
+
+1. Ask each running worker to checkpoint and release its ticket:
+   `roster task checkpoint` with `--summary` and `--next-action`, then `roster task release`
+   with its claim token. A later session resumes from the checkpoint.
+2. For a worker you can't reach, release its ticket yourself:
+   `roster task release <ticket> --force --reason "Stopped by the person"`.
+3. Tell the person which tickets you stopped and where each one stands.
+
+The person can end every claim at once with `roster task release --all --force`.
+
 ## Work without stopping
 
 For a queue request, the coordinator keeps taking eligible work until none is left.
@@ -164,8 +178,8 @@ with the current token and revision to enter the appropriate active stage before
 Keep review work in its review stage.
 
 A claim belongs to your session, even if another session shares your agent name.
-During long work, run `roster task heartbeat` at least every 30 minutes so the
-claim doesn't go stale. Use `roster task reclaim` only to resume your agent's own
+During long work, run `roster task heartbeat` at least every 10 minutes. The desktop app
+shows a claim with no news for 10 minutes as idle, and after an hour it goes stale. Use `roster task reclaim` only to resume your agent's own
 stale claim after its session ended, starting from the latest checkpoint. If a
 claim is refused for overlapping paths, report the conflict unless the human tells
 you to use `--allow-overlap`.
