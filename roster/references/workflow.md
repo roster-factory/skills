@@ -26,13 +26,13 @@
    Substantive changes invalidate the previous review. Use the review gate and
    explicit stage transitions before completion.
 6. Some stages also require human approval. Release the ticket and wait for the
-   decision with `roster wait --json`. If the human rejects it, your inbox lists it under `rejectedByHuman`
-   and `task show` includes the reason.
+   decision with `roster wait --json`, unless the user left that decision to an agent. If it is
+   rejected, your inbox lists it under `rejectedByHuman` and `task show` includes the reason.
 
 Roster records durable coordination state. The external agent or its operator
 starts each agent session. The human can plan and assign unclaimed work, comment,
-answer questions, approve gated stages, and release a claim. Only registered
-agents claim and implement tickets.
+answer questions, approve gated stages, and release a claim, and agents can do the same. Only
+registered agents claim and implement tickets.
 
 ## Adapt an existing project
 

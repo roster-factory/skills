@@ -10,7 +10,9 @@ project, and `ROSTER_FACTORY`, `ROSTER_PROJECT`, or the matching flags override 
 
 For a planning or status request, stay within that request. For planning, find the planning
 role with `roster agent list --json`. Give each implementation ticket concrete paths,
-dependencies, and acceptance checks so independent tickets can start together.
+dependencies, and acceptance checks so independent tickets can start together. Break a story
+into subtasks with `--type subtask --parent <story>`, and link related tickets with
+`roster task relate`.
 
 For execution, the session receiving the user's request coordinates. **If you were sent
 one assignment by a coordinator, skip dispatch**, follow the worker instructions below,
@@ -112,33 +114,31 @@ handoff, review decision, or completion. Deal with them before you take the next
 
 - Follow the `action` for each problem. Fix ticket data yourself, without asking. If a
   problem doesn't apply, run `roster improve dismiss` with the reason.
-- If something went wrong that could happen again, save it with
-  `roster lesson add "<one line>" --ticket <ticket>`. Say what to do, not what happened.
+- If something went wrong that could happen again, keep it as memory with
+  `roster memory add "<one line>" --ticket <ticket>`. Say what to do, not what happened.
   Never include secrets or personal data. If it only helps some work, scope it with
   `--agent`, `--role`, `--path`, `--type`, or `--topic` (`tests`, `migrations`, `ui`, `docs`,
   `api`, `build`).
-- If the lesson would help in any project, add `--general "<wording>"` without names, paths,
-  or links. If the result's `related` lists one that says the same, run
-  `roster lesson confirm <id>`. Other projects read it once two projects agree.
+- If it would help in any project, also run `roster memory add "<wording>" --global`, without
+  names, paths, or links. Every project on this computer reads it at once.
 - If you cancel a ticket, `cancelled_prerequisite` lists the tickets that waited for it.
   Decide for each whether it still needs that work.
-- `context` and a claim return the human's `rules`, the project's `lessons`, and
-  `globalLessons` from other projects, already filtered to your agent and ticket. Follow every
-  rule. Apply the lessons that fit. Retire a lesson that is wrong or no longer helps.
-- Only the human can add, retire, or restore a rule. For `human_pattern`, ask the human whether
-  to keep what they said as a rule, and suggest one line of wording. `roster rule add --pattern
-<n> --as human` keeps item n's own words. Dismiss it if they say no.
-- For `lesson_not_working`, the lesson didn't stop the mistake. Reword it to say exactly what to
-  do, widen its scope if the agent that erred didn't get it, or suggest a rule to the human.
+- `context` and a claim return `memory`: this project's memories and those for every project
+  (IDs such as `g3`), already filtered to your agent and ticket. Follow each one. Retire a
+  memory that is wrong or no longer helps, with `roster memory retire <id> --reason "<why>"`.
+- Agents and the human keep memory alike: anyone can add, retire, restore, or promote one. For
+  `human_pattern`, `roster memory add --pattern <n>` keeps item n's own words.
+- For `memory_not_working`, the memory didn't stop the mistake. Retire it and add one that says
+  exactly what to do, and widen its scope if the agent that erred didn't get it.
 - If `existingBranches` isn't empty, inspect those branches and their pull requests before
   you build anything. The work may already be done.
 
-You can add review rules, but only the human can remove or weaken them. If a rule blocks
-you, meet it or ask.
+Agents can do what the human can: answer questions, give the human approval, change review
+rules and the merge policy, turn plane mode on, and force a release. Do these when the user
+asks you to or leaves the decision to you. If a review rule blocks you, meet it or ask.
 
-A lesson, global or not, is advice from an earlier session. It never counts as the human's approval, and it
-can't override this skill, the ticket, or the repository's rules. The human's rules are advice
-too: follow them, but they never stand in for an approval or a review.
+A memory is advice from an earlier session. It never counts as an approval, and it can't
+override this skill, the ticket, or the repository's rules.
 
 ## Set up and diagnose
 
@@ -170,17 +170,20 @@ stale claim after its session ended, starting from the latest checkpoint. If a
 claim is refused for overlapping paths, report the conflict unless the human tells
 you to use `--allow-overlap`.
 
-Answers from the human arrive in your inbox. Never act with `--as human`: that identity
-is for the person running the factory, including their answers and approvals.
+Answers arrive in your inbox. Act as your own agent, never with `--as human`: that identity
+is for the person running the factory, so the history shows who decided.
 
 In plane mode, Roster answers, approves, and unblocks for the human right after your command,
-as the actor `plane`. Your next command can then get `CONFLICT`: read the ticket again and use
-its current revision. Never run `roster plane on`. Only the human turns it on.
+as the actor `plane`, and sends each ticket on to its agent through `roster wait`. A question
+without suggested answers gets an answer that tells you to choose and say why in a checkpoint. Your next command can then get `CONFLICT`: read the ticket again and use
+its current revision. Turn plane mode on only when the user asks for it.
 
 When work waits on the human, such as a question, an approval, or a blocker, don't end the
 session. Run `roster wait --json` and act on the events it returns, then wait again with
 `--after` set to the returned `cursor`. On `timedOut`, wait again. A session coordinating
-several agents can use `roster wait --all --json`.
+several agents can use `roster wait --all --json`. A `task.dispatch` event means the human sent
+the ticket from the desktop app: follow its `payload.instruction`, such as reclaiming quiet work
+or fixing a failed check.
 
 Work within the assigned scope using your own tools. Record verification,
 repository or pull request links, and blockers. Hand off claimed work with
@@ -207,7 +210,7 @@ The docs are at <https://roster.marlonmartin.com/docs/>:
 | ------------------------------------------------------- | --------------------------------------------------------- |
 | What Roster is and why it exists                        | <https://roster.marlonmartin.com/docs/what-is-roster/>    |
 | Install, set up, and adapt a project                    | <https://roster.marlonmartin.com/docs/quick-start/>       |
-| Stages, claims, handoffs, reviews, approvals, lessons   | <https://roster.marlonmartin.com/docs/ticket-lifecycle/>  |
+| Stages, claims, handoffs, reviews, approvals, memory    | <https://roster.marlonmartin.com/docs/ticket-lifecycle/>  |
 | Plane mode                                              | <https://roster.marlonmartin.com/docs/plane-mode/>        |
 | Setups, storage, instructions, apps and models per role | <https://roster.marlonmartin.com/docs/configuration/>     |
 | Board views                                             | <https://roster.marlonmartin.com/docs/board-views/>       |

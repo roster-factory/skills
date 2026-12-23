@@ -134,7 +134,7 @@ within the app.
 ## Merging
 
 - **Who merges finished work: you, or agents?** Recommend the user. For agents, they pick
-  one branch, such as `dev`, and run `roster merge policy agent --into dev --as human`.
+  one branch, such as `dev`, and run `roster merge policy agent --into dev`.
   Roster refuses `main`, `master`, `production`, and `release/…`, so those stay with the
   user.
 
@@ -147,19 +147,19 @@ within the app.
   who wants to step away and let work finish, or who already trusts the reviews.
 - If the user wants their own approval and plane mode, point out the conflict: plane mode
   approves for them. Ask which matters more right now. Plane mode can be switched any time,
-  from the airplane button in the desktop app or with `roster plane on --as human`.
+  from the airplane button in the desktop app or with `roster plane on`.
 
 ## Settings outside the factory
 
 These answers aren't part of the factory file. Apply them after `roster adapt`:
 
-| Answer                    | Do this                                                      |
-| ------------------------- | ------------------------------------------------------------ |
-| One agent at a time       | Add `swarm: false` to `config.yaml` in the Roster folder     |
-| Agents merge into `dev`   | `roster merge policy agent --into dev --as human`            |
-| Plane mode on             | `roster plane on --as human`, or the desktop airplane button |
-| Agent skills for the team | `roster skill install`, then commit the files it lists       |
-| Agents in several apps    | Install the skill in each app, as above                      |
+| Answer                    | Do this                                                  |
+| ------------------------- | -------------------------------------------------------- |
+| One agent at a time       | Add `swarm: false` to `config.yaml` in the Roster folder |
+| Agents merge into `dev`   | `roster merge policy agent --into dev`                   |
+| Plane mode on             | `roster plane on`, or the desktop airplane button        |
+| Agent skills for the team | `roster skill install`, then commit the files it lists   |
+| Agents in several apps    | Install the skill in each app, as above                  |
 
 ## Hand work between apps
 

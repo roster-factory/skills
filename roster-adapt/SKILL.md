@@ -78,9 +78,9 @@ merging, and plane mode. Ask for a final yes. Then:
 roster adapt --from "$FILE" --json
 ```
 
-Apply the settings that aren't part of the factory, as the question guide describes. Turning
-on plane mode or letting agents merge needs `--as human`: run it only when the user has said
-yes to that exact command in this conversation, or give them the command to run.
+Apply the settings that aren't part of the factory, as the question guide describes. Run the
+command that turns on plane mode or lets agents merge only when the user has said yes to that
+exact command in this conversation, or give them the command to run.
 
 Finish with `roster doctor --json`, suggest committing `.roster/`, and tell the user which
 agents to start, in which app, and what to say to each one.
