@@ -78,8 +78,8 @@ not signed in, or without a model it may use, can't run its role.
    `roster status --json` in the project. Each app may start its own shell with its own
    `PATH`, so one can find an older `roster` that can't read the database. Every app must
    report the same version and the same factory. If one doesn't, show the user where each
-   copy is (`which -a roster`) and have them remove the old one, or update it with that copy's
-   `roster upgrade`.
+   copy is (`which -a roster`, or `where.exe roster` on Windows) and have them remove the old
+   one, or update it with that copy's `roster upgrade`.
 
 Report each app as working, not installed, not signed in, without the model, or using another
 Roster. Don't give a role to an app that failed. Tell the user how to fix it, such as
