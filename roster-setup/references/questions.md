@@ -128,6 +128,9 @@ within the app.
   user is worried about cost or a busy machine. Then suggest a number they say when they
   start work, such as "work on at most two tickets", which the skill passes to
   `roster swarm --max 2`. For one agent at a time, set `swarm: false`.
+- The main session only triages: it starts a fresh helper agent for every build, review,
+  and final check, and never builds itself. With `swarm: false`, or in an app that can't
+  start helpers, the main session does the work. Tell the user this; it isn't a choice.
 - Parallel work needs each ticket to list the files it changes, so the manager should keep
   doing that.
 
@@ -143,11 +146,13 @@ within the app.
 - **When an agent needs you, should Roster decide instead?** Explain what it does: it
   approves work that passed its agent review, answers questions with the first suggested
   answer, and restarts stopped tickets. Reviews and checks still apply.
-- Recommend off at first, so the user sees what their agents ask. Recommend on for someone
-  who wants to step away and let work finish, or who already trusts the reviews.
+- New projects start with plane mode on, so agents don't wait for a click. Recommend keeping
+  it on unless the user wants to see what their agents ask first, or wants to approve work
+  themselves.
 - If the user wants their own approval and plane mode, point out the conflict: plane mode
   approves for them. Ask which matters more right now. Plane mode can be switched any time,
-  from the airplane button in the desktop app or with `roster plane on`.
+  from the airplane button in the desktop app, or with `roster plane on` and
+  `roster plane off`.
 
 ## Settings outside the factory
 
@@ -157,7 +162,7 @@ These answers aren't part of the factory file. Apply them after `roster adapt`:
 | ------------------------- | -------------------------------------------------------- |
 | One agent at a time       | Add `swarm: false` to `config.yaml` in the Roster folder |
 | Agents merge into `dev`   | `roster merge policy agent --into dev`                   |
-| Plane mode on             | `roster plane on`, or the desktop airplane button        |
+| Plane mode off            | `roster plane off`, or the desktop airplane button       |
 | Agent skills for the team | `roster skill install`, then commit the files it lists   |
 | Agents in several apps    | Install the skill in each app, as above                  |
 

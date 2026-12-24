@@ -81,7 +81,8 @@ instructions, and set the review rules.
 
 ## 5. Settings for the person, and the first tickets
 
-Some settings are the person's to choose: turning on plane mode, letting agents merge, and
+New projects start with plane mode on. Ask whether to keep it on. Some settings are the
+person's to choose: turning plane mode on or off, letting agents merge, and
 removing or loosening a review rule. Roster lets agents change them too, so run such a
 command only when the user has said yes to that exact command in this conversation.
 Otherwise give them the command to run, or point them to the airplane button in the desktop

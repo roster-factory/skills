@@ -1,6 +1,6 @@
 ---
 name: roster
-description: Plan, implement, and review Roster tickets. Coordinate independent agents in parallel by default, with claims and verified handoffs.
+description: Plan, implement, and review Roster tickets. The main session triages and starts a fresh subagent for every build, review, and check, all in parallel by default, with claims and verified handoffs.
 ---
 
 Run `roster` from the project directory. Its saved setup selects the factory and
@@ -14,9 +14,13 @@ dependencies, and acceptance checks so independent tickets can start together. B
 into subtasks with `--type subtask --parent <story>`, and link related tickets with
 `roster task relate`.
 
-For execution, the session receiving the user's request coordinates. **If you were sent
-one assignment by a coordinator, skip dispatch**, follow the worker instructions below,
-and return after that assignment. Never start nested workers.
+For execution, the session receiving the user's request is the coordinator, and it only
+triages. It plans, starts fresh subagents, reads their results from Roster, and reports. It
+never claims a ticket, edits files, commits, or reviews while it can delegate. Every builder,
+reviewer, and verifier is a fresh subagent that starts from Roster's records alone, never from
+the coordinator's conversation. **If you were sent one assignment by a coordinator, skip
+dispatch**, follow the worker instructions below, and return after that assignment. Never
+start nested workers.
 
 1. Run `roster swarm --json`. Pass only the requested keys for named tickets, for example
    `roster swarm ENG-001 ENG-004 --json`. For a single next ticket take only the first.
@@ -24,29 +28,38 @@ and return after that assignment. Never start nested workers.
    Respect `ROSTER_AGENT` and pass `--as <agent>` when the user names a role.
    There is no fixed limit on how many tickets run at once. When the user names one, such as
    "at most three agents", pass `--max 3`.
-2. If the user says "work solo", "no subagents", or equivalent, add `--solo` for the
-   entire request. When `enabled` is false, or the host lacks permission or tools to
-   delegate, do the work yourself one ticket at a time. Never start a reviewer in solo
-   mode. Give the user the review prompt for a separate session. Skip all dispatch instructions below.
-3. For each selected ticket, use `agent` or choose the best fit from `candidates` using
+2. Follow `coordinator`. When `coordinator.builds` is true, delegation is off: the user said
+   "work solo", "no subagents", or equivalent (add `--solo` for the entire request), or
+   `enabled` is false. Then do the work yourself one ticket at a time, as its agent. Do the
+   same when the host lacks permission or tools to start subagents. Never start a reviewer in
+   solo mode. Give the user the review prompt for a separate session. Skip the rest of dispatch.
+3. Triage each selected ticket. Use `agent`, or choose the best fit from `candidates` using
    the returned roles and instructions. Check shared resources and work already in flight.
-   For `scope_needed`, inspect the files and declare accurate paths on unclaimed tickets
-   with `roster task edit` and repeated `--scope` flags before replanning. If an active
-   writer has unknown scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
-4. **Launch independent assignments together** using the host's native agents before
-   waiting for any result. Launch every selected ticket the host can run at once. When
-   `capacity` is a number, stay within it across all running workers. It is `null` when
-   the user set no limit, so only the host's own limit applies. For one substantial ticket, use parallel read-only investigations when useful
-   (for example, trace the failing path and identify missing tests). Keep one owner for
-   changes and claims. Helpers never claim, edit, or review their own work.
-5. Give each worker the project, checkout and base revision, ticket key, role, allowed
-   paths, acceptance criteria, checks, and a stop point. Use separate worktrees for
-   independent changes when available. Tell the user which tickets and roles started.
-   Never send claim tokens. Roster records the work. Only the host starts sessions.
-6. Collect each worker's changed paths, revision, evidence, blockers and `nextStep`.
-   Verify against `roster task show`. Check the combined changes and run relevant tests
-   before reporting success. Replan as slots open, excluding running assignments.
-   On failure, inspect the claim and checkpoint before retrying. Report unfinished work.
+   A fresh worker sees only the ticket, so make it complete enough to work from alone: a
+   clear description, acceptance criteria, checks, and accurate paths, set with
+   `roster task edit` on unclaimed tickets. For `scope_needed`, inspect the files and declare
+   the paths with repeated `--scope` flags before replanning. If an active writer has unknown
+   scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
+4. **Launch every assignment together** as fresh subagents before waiting for any result.
+   Use each ticket's `prompt`. When it is null, use the same wording with the agent you chose.
+   Add only the checkout and base revision, the worktree, and a stop point. Never pass your
+   conversation, your own conclusions, or claim tokens. When `capacity` is a number, stay
+   within it across all running workers. It is `null` when the user set no limit, so only the
+   host's own limit applies. For one substantial ticket, also start fresh read-only
+   investigators when useful, such as one to trace the failing path and one to find missing
+   tests. Keep one owner for changes and claims. Helpers never claim, edit, or review their own
+   work. Use separate worktrees for independent changes. Tell the user which tickets and roles
+   started. Roster records the work. Only the host starts sessions.
+5. Read each result from Roster, not from the worker's reply: `roster task show` gives the
+   changed paths, revision, evidence, blockers, and `nextStep`. Start the next fresh subagent
+   from `nextStep.prompt` as soon as it appears: a reviewer for each handoff, or the author
+   again for a rejection. Builders, reviewers, and investigators of different tickets run at
+   the same time. Replan with `roster swarm --json` as slots open, excluding running work.
+   On failure, inspect the claim and checkpoint before retrying.
+6. Once a batch is reviewed, start a fresh verifier with `coordinator.verifierPrompt`, naming
+   its tickets. It checks out the combined changes, runs the project's checks, and reports
+   without changing anything. Send a failure back to the ticket's author as a fresh worker.
+   Report to the user only what Roster and the verifier confirm, including unfinished work.
 
 ## Worker instructions
 
@@ -77,7 +90,7 @@ A reviewer works in this order, also using the new `revision` each time:
    reason, then `roster task release`.
 
 Never review or approve work you contributed to, even under another role. The coordinator
-uses `nextStep.prompt` to start an eligible reviewer in a fresh context when delegation
+uses `nextStep.prompt` to start an eligible reviewer as a fresh subagent when delegation
 is enabled and permitted. Otherwise pass it to the user for an independent session.
 
 ## Stop when asked
@@ -96,8 +109,8 @@ The person can end every claim at once with `roster task release --all --force`.
 
 ## Work without stopping
 
-For a queue request, the coordinator keeps taking eligible work until none is left.
-Workers stop after their assignment. Make ordinary decisions yourself, such as the
+For a queue request, the coordinator keeps starting fresh workers for eligible work until
+none is left. Workers stop after their assignment. Make ordinary decisions yourself, such as the
 design, naming, libraries, and order of work. Follow the ticket and the repository's own
 conventions, and record important choices with `roster task comment`.
 
@@ -191,7 +204,8 @@ is for the person running the factory, so the history shows who decided.
 In plane mode, Roster answers, approves, and unblocks for the human right after your command,
 as the actor `plane`, and sends each ticket on to its agent through `roster wait`. A question
 without suggested answers gets an answer that tells you to choose and say why in a checkpoint. Your next command can then get `CONFLICT`: read the ticket again and use
-its current revision. Turn plane mode on only when the user asks for it.
+its current revision. New projects start with plane mode on. Turn it off or on only when the user
+asks for it.
 
 When work waits on the human, such as a question, an approval, or a blocker, don't end the
 session. Run `roster wait --json` and act on the events it returns, then wait again with

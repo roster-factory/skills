@@ -50,13 +50,22 @@ the valid parents in `details.validParents`.
 
 ## Run a session of agents
 
+This session triages. It never claims, edits, commits, or reviews while it can start subagents.
+
 1. `roster swarm --json` lists independent assignments. Respect `enabled` and `capacity`, and
-   pass `--max` when the user names a limit.
-2. Start one worker per assignment with its agent and ticket. Never start nested workers.
-3. Keep this session running `roster wait --follow --json`. Act on each event:
-   - `task.dispatch`: do what `payload.instruction` says.
-   - an answer, approval, or unblock on a ticket you coordinate: tell its worker, or continue it.
-4. When `roster swarm --json` lists nothing and every ticket is done or waiting on the human,
+   pass `--max` when the user names a limit. If `coordinator.builds` is true, work solo instead.
+2. Make each ticket complete enough for an agent that sees nothing else: description,
+   acceptance criteria, checks, and paths, with `roster task edit`.
+3. Start one fresh subagent per assignment, all at once, with the ticket's `prompt`. Add only
+   the checkout, worktree, and stop point. Never start nested workers.
+4. Keep this session running `roster wait --follow --json`. Act on each event:
+   - a handoff: start a fresh reviewer from its `nextStep.prompt`, while other builders run.
+   - a rejection: start the author again, fresh, from `nextStep.prompt`.
+   - `task.dispatch`: start a fresh worker for what `payload.instruction` says.
+   - an answer, approval, or unblock on a ticket you coordinate: tell its worker, or start it again.
+5. Once a batch is reviewed, start a fresh verifier with `coordinator.verifierPrompt` and the
+   ticket keys. Send each failure back to its author as a fresh worker.
+6. When `roster swarm --json` lists nothing and every ticket is done or waiting on the human,
    report with `roster report --since 1d --json` and stop.
 
 ## Take a ticket from claim to review
@@ -113,7 +122,7 @@ ticket wrote on that ticket instead.
 
 ## Step away
 
-`roster plane on --as human` lets Roster answer, approve, unblock, and send work that needs a
+New projects start in plane mode. `roster plane on --as human` lets Roster answer, approve, unblock, and send work that needs a
 look to its agent. A ticket it has handled twice the same way waits for the person. Turn it off
 with `roster plane off --as human`. Catch up afterwards with `roster report --since 8h --json`
 and `roster inbox --as human --json`.
@@ -185,4 +194,4 @@ Roster found, such as tickets without scope, with what to do.
 - **Don't** end the session while a question, approval, or blocker is open.
 - **Don't** copy prompts to start agents: send work with `roster task dispatch`, and agents get
   it from `roster wait`.
-- **Don't** turn plane mode on unless the person asks for it.
+- **Don't** turn plane mode on or off unless the person asks for it.
