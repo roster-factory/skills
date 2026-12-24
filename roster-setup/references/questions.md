@@ -129,7 +129,8 @@ within the app.
   start work, such as "work on at most two tickets", which the skill passes to
   `roster swarm --max 2`. For one agent at a time, set `swarm: false`.
 - The main session only triages: it starts a fresh helper agent for every build, review,
-  and final check, and never builds itself. With `swarm: false`, or in an app that can't
+  and final check, each in its own git worktree beside the repository, and never builds
+  itself. With `swarm: false`, or in an app that can't
   start helpers, the main session does the work. Tell the user this; it isn't a choice.
 - Parallel work needs each ticket to list the files it changes, so the manager should keep
   doing that.

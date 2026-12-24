@@ -42,22 +42,30 @@ start nested workers.
    scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
 4. **Launch every assignment together** as fresh subagents before waiting for any result.
    Use each ticket's `prompt`. When it is null, use the same wording with the agent you chose.
-   Add only the checkout and base revision, the worktree, and a stop point. Never pass your
+   Add only a stop point. Never pass your
    conversation, your own conclusions, or claim tokens. When `capacity` is a number, stay
    within it across all running workers. It is `null` when the user set no limit, so only the
    host's own limit applies. For one substantial ticket, also start fresh read-only
    investigators when useful, such as one to trace the failing path and one to find missing
    tests. Keep one owner for changes and claims. Helpers never claim, edit, or review their own
-   work. Use separate worktrees for independent changes. Tell the user which tickets and roles
-   started. Roster records the work. Only the host starts sessions.
-5. Read each result from Roster, not from the worker's reply: `roster task show` gives the
+   work. Tell the user which tickets and roles started. Roster records the work. Only the host starts sessions.
+5. **Give every worker its own git worktree.** Builders, reviewers, and the verifier never
+   share a checkout, with each other or with the user. Each ticket's `worktree` has the
+   `path`, `branch`, and `base`, and `create` is the `git worktree add` command. A builder
+   starts from the project's merge branch, or from the ticket's existing branch. A reviewer
+   gets a detached copy of the exact commit handed off, so a later rework never changes what
+   it tests. When `worktree` is null the project names no repository: choose a folder beside
+   the checkout. Remove a worktree with its `remove` command once the ticket is merged or
+   cancelled. Investigators only read, so they may share their ticket's worktree.
+6. Read each result from Roster, not from the worker's reply: `roster task show` gives the
    changed paths, revision, evidence, blockers, and `nextStep`. Start the next fresh subagent
    from `nextStep.prompt` as soon as it appears: a reviewer for each handoff, or the author
    again for a rejection. Builders, reviewers, and investigators of different tickets run at
    the same time. Replan with `roster swarm --json` as slots open, excluding running work.
    On failure, inspect the claim and checkpoint before retrying.
-6. Once a batch is reviewed, start a fresh verifier with `coordinator.verifierPrompt`, naming
-   its tickets. It checks out the combined changes, runs the project's checks, and reports
+7. Once a batch is reviewed, start a fresh verifier with `coordinator.verifierPrompt`, naming
+   its tickets. It merges their commits in its own worktree, `coordinator.verifierWorktree`,
+   runs the project's checks, and reports
    without changing anything. Send a failure back to the ticket's author as a fresh worker.
    Report to the user only what Roster and the verifier confirm, including unfinished work.
 
@@ -65,7 +73,9 @@ start nested workers.
 
 Use `--as <agent>` on every command unless `ROSTER_AGENT` already selects it.
 Read `roster context --as <agent> --json` and the assigned ticket. Claim it yourself before edits.
-For `action: reclaim` confirm the old session ended and resume from `latestCheckpoint`.
+Work only in the git worktree your assignment names, never in the user's checkout. Create it
+if it doesn't exist. For `action: reclaim` confirm the old session ended and resume from
+`latestCheckpoint`, in the same worktree when it still exists.
 On conflict return to the coordinator for replanning. Stay within the assigned scope,
 record evidence, and return the handoff prompt to the coordinator.
 

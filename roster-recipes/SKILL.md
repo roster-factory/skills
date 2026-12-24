@@ -57,14 +57,18 @@ This session triages. It never claims, edits, commits, or reviews while it can s
 2. Make each ticket complete enough for an agent that sees nothing else: description,
    acceptance criteria, checks, and paths, with `roster task edit`.
 3. Start one fresh subagent per assignment, all at once, with the ticket's `prompt`. Add only
-   the checkout, worktree, and stop point. Never start nested workers.
+   a stop point. Never start nested workers. Each worker gets its own git worktree, from the
+   ticket's `worktree`: a builder on its own branch, a reviewer on a detached copy of the
+   commit handed off.
 4. Keep this session running `roster wait --follow --json`. Act on each event:
    - a handoff: start a fresh reviewer from its `nextStep.prompt`, while other builders run.
    - a rejection: start the author again, fresh, from `nextStep.prompt`.
    - `task.dispatch`: start a fresh worker for what `payload.instruction` says.
    - an answer, approval, or unblock on a ticket you coordinate: tell its worker, or start it again.
 5. Once a batch is reviewed, start a fresh verifier with `coordinator.verifierPrompt` and the
-   ticket keys. Send each failure back to its author as a fresh worker.
+   ticket keys. It merges their commits in its own worktree, `coordinator.verifierWorktree`.
+   Send each failure back to its author as a fresh worker. Remove each worktree with its
+   `remove` command once its ticket is merged or cancelled.
 6. When `roster swarm --json` lists nothing and every ticket is done or waiting on the human,
    report with `roster report --since 1d --json` and stop.
 

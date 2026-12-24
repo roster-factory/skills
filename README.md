@@ -14,12 +14,12 @@ skills installer supports. With the `roster` command
 installed, `roster skill install --global` sets up Claude Code, Codex, Gemini CLI, OpenCode,
 Amp, and Droid instead.
 
-| Skill                                     | What it teaches                                                            |
-| ----------------------------------------- | -------------------------------------------------------------------------- |
-| [roster](roster/SKILL.md)                 | Plan, implement, and review tickets with claims and verified handoffs.     |
-| [roster-setup](roster-setup/SKILL.md)     | Interview you, one question at a time, and set Roster up to fit you.       |
-| [roster-adapt](roster-adapt/SKILL.md)     | Fit Roster to an existing repository, confirming each part with you.       |
-| [roster-recipes](roster-recipes/SKILL.md) | Best practices as short recipes: plan, run agents, get unstuck, step away. |
+| Skill                                     | What it teaches                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------------ |
+| [roster](roster/SKILL.md)                 | Triage work to fresh agents, each in its own worktree, with verified handoffs. |
+| [roster-setup](roster-setup/SKILL.md)     | Interview you, one question at a time, and set Roster up to fit you.           |
+| [roster-adapt](roster-adapt/SKILL.md)     | Fit Roster to an existing repository, confirming each part with you.           |
+| [roster-recipes](roster-recipes/SKILL.md) | Best practices as short recipes: plan, run agents, get unstuck, step away.     |
 
 ## Try it
 
