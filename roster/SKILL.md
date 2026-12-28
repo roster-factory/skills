@@ -49,6 +49,9 @@ start nested workers.
    `roster task edit` on unclaimed tickets. For `scope_needed`, inspect the files and declare
    the paths with repeated `--scope` flags before replanning. If an active writer has unknown
    scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
+   Mark a ticket `--risk high` when it changes a database migration, sign-in or permissions,
+   deletes data, adds a dependency, or touches release files. A worker that finds this while
+   building raises it too. The person approves such a ticket, so never decide on it yourself.
 4. **Launch every assignment together** as fresh subagents before waiting for any result.
    Use each ticket's `prompt`. When it is null, use the same wording with the agent you chose.
    Add only a stop point. Never pass your
