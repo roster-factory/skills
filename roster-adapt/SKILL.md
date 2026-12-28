@@ -55,6 +55,18 @@ agree. If an answer changes an earlier part, go back to it.
 The question guide in the `roster-setup` skill has the default and the reasoning for each
 topic. If it isn't installed, run `roster skill print roster-setup`.
 
+**The repository recipe.** Offer a `roster.recipe.json` at the top of the repository, so a
+fresh worktree works the first time: `setup` lists the commands that prepare it, and `checks`
+maps each check's name to its command, using the names the board requires. Put no secrets or
+environment values in it.
+
+```json
+{ "setup": ["bun install --frozen-lockfile"], "checks": { "tests": "bun test" } }
+```
+
+Show the file, and write it only after the user says yes. It counts once it is committed to the
+branch work merges into.
+
 ## 3. Write and check the setup
 
 Save the `factory` value from `adapt --dry-run --json` to a file outside the repository, and

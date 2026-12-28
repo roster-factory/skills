@@ -83,7 +83,9 @@ start nested workers.
 Use `--as <agent>` on every command unless `ROSTER_AGENT` already selects it.
 Read `roster context --as <agent> --json` and the assigned ticket. Claim it yourself before edits.
 Work only in the git worktree your assignment names, never in the user's checkout. Create it
-if it doesn't exist. For `action: reclaim` confirm the old session ended and resume from
+if it doesn't exist. When `task show` or your assignment has a `recipe`, run its `setup`
+commands in your new worktree, and use its command for each required check. It comes from the
+merge branch, so don't edit `roster.recipe.json` unless the ticket asks. For `action: reclaim` confirm the old session ended and resume from
 `latestCheckpoint`, in the same worktree when it still exists.
 On conflict return to the coordinator for replanning. Stay within the assigned scope,
 record evidence, and return the handoff prompt to the coordinator.
@@ -91,26 +93,34 @@ record evidence, and return the handoff prompt to the coordinator.
 Hand finished work to review in this order, using the new `revision` from each result:
 
 1. Commit in the project's repository, then `roster task candidate <ticket> --commit <sha>`.
-2. Run each check that review requires, listed under `verification.upcomingChecks` in
+2. Prove the change works by running it, not only its tests: run the command, call the
+   endpoint, or open the page. For a UI change, attach a screenshot to the ticket with
+   `roster task comment <ticket> --attach <path>`. Never commit it. For a bug, show it failing before
+   the fix and passing after. For a risky change, state the one fact that makes it safe and prove it
+   by running code, not by reading it.
+3. Run each check that review requires, listed under `verification.upcomingChecks` in
    `roster task show`. Record each with `roster verification record` and its `--commit`,
    `--name`, `--result`, and `--artifact-url` options. The URL links to the output: a CI run,
    or a `file://` log saved inside the project, where every app can read it.
-3. `roster task handoff` to the reviewer and the review stage, with a summary and evidence
-   that name the commit, branch, worktree, and check commands.
+4. `roster task handoff` to the reviewer and the review stage, with a summary and evidence
+   that name the commit, branch, worktree, and check commands. In the summary and evidence, also
+   say what you assumed or decided, what you ran and saw, and what you could not run and why.
 
 A reviewer works in this order, also using the new `revision` each time:
 
 1. `roster task claim <ticket>`, then read the commit, the evidence, and the acceptance
-   `Done when` list. Run the checks yourself. If the description has a checklist, tick each
+   `Done when` list. Run the checks and try the changed behavior yourself. If the description has a checklist, tick each
    item your checks show is done with `roster task edit <ticket> --description`, changing only
    `- [ ]` to `- [x]`. Leave the rest unticked. Any other change to the text voids the review.
 2. Before a rejection, comment on the ticket, mentioning its builder, such as `@Backend`, and
-   saying what to fix. Then, for either decision, run `roster approval decide <ticket>` with
+   saying what to fix. When you reject for a bug, give the command you ran and the output that
+   shows it. Then, for either decision, run `roster approval decide <ticket>` with
    `--decision approved` or `--decision rejected` and
    a `--reason`. A rejection returns the ticket to its builder. If it didn't go back to the
    column it was built in, move it there with `roster task move <ticket> --stage <key>`.
    A builder that fixes a rejection replies under it before the next handoff, saying what
-   changed: `roster task comment <ticket> --reply-to <approval id> --body "..."`.
+   changed: `roster task comment <ticket> --reply-to <approval id> --body "..."`. After two
+   rejections for the same problem, write down what both fixes assumed and test that before a third.
 3. After an approval, follow `nextStep.action`. If the work is merged, complete the ticket
    with `roster task complete`. If a person must merge it, run `roster task block` with that
    reason, then `roster task release`.
@@ -147,8 +157,11 @@ design, naming, libraries, and order of work. Follow the ticket and the reposito
 conventions, and record important choices with `roster task comment`. Write a comment as one
 teammate to another: one to three plain sentences, with no headings or report labels.
 
-Block only for something no answer settles, such as a service that is down. A choice that is
-the person's to make is a question: use `roster ask` with an `--option` for each choice. After
+Ask only when a choice changes what the person or their users see, and the ticket, code, and
+docs don't settle it, such as a new default, an API's response, or what a page shows. Use
+`roster ask` with an `--option` for each choice. Otherwise decide, and record it.
+
+Block only for something no answer settles, such as a service that is down. After
 you block, if the ticket is still blocked, release it with `roster task release`, so the person
 can unblock or cancel it. A claim that stays on a blocked ticket keeps everyone else out.
 
