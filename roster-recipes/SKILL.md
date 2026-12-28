@@ -10,7 +10,7 @@ from the project directory with `--json`, and read each reply before the next st
 ## Principles
 
 - **One ticket, one outcome.** A ticket names what changes, where (`--scope`), and how to check
-  it (`--criteria`). If you can't write the check, the ticket is too big: split it.
+  it (a `## Done when` checklist in `--description`). If you can't write the check, the ticket is too big: split it.
 - **Write the tree before the code.** Epics hold stories, stories hold tasks, bugs, and
   subtasks. Independent tickets start together, so give each its own paths.
 - **Evidence over claims.** Work is done when a candidate commit has passing checks with links
@@ -27,14 +27,14 @@ from the project directory with `--json`, and read each reply before the next st
    ```sh
    roster task create "Checkout" --type epic --stage backlog --json
    roster task create "Coupon codes" --type story --parent ENG-001 \
-     --criteria "- Percent and fixed discounts\n- Expired codes show an error" --json
+     --description $'## Done when\n- [ ] Percent and fixed discounts\n- [ ] Expired codes show an error' --json
    ```
 
 2. Break each story into subtasks small enough for one session, each with its own paths:
 
    ```sh
    roster task create "Coupon field on the cart" --type subtask --parent ENG-002 \
-     --scope src/cart/coupon --criteria "- Field accepts a code and shows the discount" --json
+     --scope src/cart/coupon --description $'## Done when\n- [ ] Field accepts a code and shows the discount' --json
    ```
 
 3. Order only what must wait: `roster task depend ENG-004 --on ENG-003 --revision "$REVISION"`.
@@ -55,7 +55,7 @@ This session triages. It never claims, edits, commits, or reviews while it can s
 1. `roster swarm --json` lists independent assignments. Respect `enabled` and `capacity`, and
    pass `--max` when the user names a limit. If `coordinator.builds` is true, work solo instead.
 2. Make each ticket complete enough for an agent that sees nothing else: description,
-   acceptance criteria, checks, and paths, with `roster task edit`.
+   `Done when` checklist, checks, and paths, with `roster task edit`.
 3. Start one fresh subagent per assignment, all at once, with the ticket's `prompt`. Add only
    a stop point. Never start nested workers. Each worker gets its own git worktree, from the
    ticket's `worktree`: a builder on its own branch, a reviewer on a detached copy of the
@@ -75,7 +75,7 @@ This session triages. It never claims, edits, commits, or reviews while it can s
 ## Take a ticket from claim to review
 
 ```sh
-roster task show ENG-003 --json                           # read criteria, scope, memory
+roster task show ENG-003 --json                           # read description, scope, memory
 roster task claim ENG-003 --revision "$REVISION" --json   # keep the claim token
 roster task heartbeat ENG-003 --claim-token "$TOKEN" --json   # every few minutes
 roster task checkpoint ENG-003 --branch "$BRANCH" --summary "$DONE" --next-action "$NEXT" \
@@ -103,7 +103,7 @@ the current `revision`: read the ticket again and retry with it.
 
 - **Something outside the ticket stops you:** `roster task block ENG-003 --reason "$WHY"`, then
   wait. Say what would unblock it.
-- **The plan was wrong:** fix the ticket with `roster task edit` (scope, criteria, parent)
+- **The plan was wrong:** fix the ticket with `roster task edit` (scope, description, parent)
   before you work around it.
 
 ## Recover quiet work
@@ -126,8 +126,8 @@ ticket wrote on that ticket instead.
 
 ## Step away
 
-New projects start in plane mode. `roster plane on --as human` lets Roster answer, approve, unblock, and send work that needs a
-look to its agent. A ticket it has handled twice the same way waits for the person. Turn it off
+`roster plane on --as human` lets Roster answer, approve, unblock, and send work that needs a
+look to its agent, and sends Ready tickets to start and Backlog ones to plan. A ticket it has handled twice the same way waits for the person. Turn it off
 with `roster plane off --as human`. Catch up afterwards with `roster report --since 8h --json`
 and `roster inbox --as human --json`.
 
@@ -148,7 +148,7 @@ Roster found, such as tickets without scope, with what to do.
 ### Tickets and planning
 
 - **Do** open a `story` for each feature, written from the user's side: who wants what, and why.
-  Put the outcome in `--criteria` as checks anyone can run.
+  Put the outcome in the description's `Done when` checklist, as checks anyone can run.
 - **Do** split the story into `subtask` tickets with `--parent <story>`, each small enough for one
   session and one reviewer. The story's card then shows their progress.
 - **Do** group stories that ship together under an `epic`.
@@ -162,12 +162,12 @@ Roster found, such as tickets without scope, with what to do.
 - **Don't** put a whole feature in one ticket: nothing runs in parallel and the review is huge.
 - **Don't** create a subtask without a parent, or chain dependencies "to be safe": both serialize
   work that could run together.
-- **Don't** write criteria like "works well". Write "`bun test` passes" or "an expired code
+- **Don't** write a `Done when` item like "works well". Write "`bun test` passes" or "an expired code
   shows the error _Code expired_".
 
 ### Doing the work
 
-- **Do** read the ticket, its criteria, and its memories before the first edit.
+- **Do** read the ticket, its `Done when` list, and its memories before the first edit.
 - **Do** claim before you start, and heartbeat during long work.
 - **Do** checkpoint with a branch, a summary, and the next action before risky steps and before
   you stop.
@@ -181,7 +181,7 @@ Roster found, such as tickets without scope, with what to do.
 
 - **Do** choose a candidate commit, record every required check on that commit with a link to
   its output, then hand off to a different agent for review.
-- **Do** review against the criteria, and reject with the reason and what would change your
+- **Do** review against the `Done when` list, and reject with the reason and what would change your
   mind.
 - **Do** keep a memory when a review catches a mistake worth not repeating.
 - **Don't** review your own work, or approve without reading the change.

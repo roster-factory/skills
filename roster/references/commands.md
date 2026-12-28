@@ -4,7 +4,7 @@
 
 - `roster context --as <agent> --json`, `roster inbox --as <agent> --json`, and `roster next --json` show your project, queues, and recommendation. `context` and `inbox` need `--as` or `ROSTER_AGENT`.
 - `roster next --json` without `--as` or `ROSTER_AGENT` lists up to 20 claimable tickets and the agent for each. `reason` is `assigned`, `only_candidate`, or `choose_by_role`. For the last one, `agent` is null, so choose from `candidates` using the roles in `agents`.
-- `roster task show ENG-001 --json` shows the current revision, criteria, dependencies, and evidence.
+- `roster task show ENG-001 --json` shows the current revision, description, dependencies, and evidence.
 - `roster task explain ENG-001 --json` explains eligibility and suggests independent work using declared path scopes.
 - `roster task claim ENG-001 --revision "$REVISION" --json` returns this session's claim token and the new revision. A claim on paths another claimed ticket covers is refused and lists the overlaps.
 - `roster task heartbeat ENG-001 --claim-token "$CLAIM_TOKEN" --json` keeps the claim active during long work. It doesn't change the revision.

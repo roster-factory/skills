@@ -8,7 +8,16 @@ project, and `ROSTER_FACTORY`, `ROSTER_PROJECT`, or the matching flags override 
 
 ## Run independent work together by default
 
-For a planning or status request, stay within that request. For planning, find the planning
+For a planning or status request, stay within that request.
+
+Before planning something new or large, never fill a gap with your own guess. Read the
+repository and the board for facts, and ask the person for their decisions: first the goal,
+then the first version's features and what it leaves out, then where it runs, its data, the
+tech stack, and limits. Ask in short rounds, with choices and your recommendation, and only
+what doesn't depend on an open answer. A recommendation is not an answer. List what you agreed
+and get a yes before you create tickets.
+
+For planning, find the planning
 role with `roster agent list --json`. Give each implementation ticket concrete paths,
 dependencies, and acceptance checks so independent tickets can start together. Break a story
 into subtasks with `--type subtask --parent <story>`, and link related tickets with
@@ -36,7 +45,7 @@ start nested workers.
 3. Triage each selected ticket. Use `agent`, or choose the best fit from `candidates` using
    the returned roles and instructions. Check shared resources and work already in flight.
    A fresh worker sees only the ticket, so make it complete enough to work from alone: a
-   clear description, acceptance criteria, checks, and accurate paths, set with
+   clear description with a `## Done when` checklist, checks, and accurate paths, set with
    `roster task edit` on unclaimed tickets. For `scope_needed`, inspect the files and declare
    the paths with repeated `--scope` flags before replanning. If an active writer has unknown
    scope, wait for its owner to clarify or finish. Serialize uncertain or overlapping writes.
@@ -92,9 +101,16 @@ Hand finished work to review in this order, using the new `revision` from each r
 A reviewer works in this order, also using the new `revision` each time:
 
 1. `roster task claim <ticket>`, then read the commit, the evidence, and the acceptance
-   criteria. Run the checks yourself.
-2. `roster approval decide <ticket>` with `--decision approved` or `--decision rejected` and
-   a `--reason`. A rejection returns the ticket to its builder.
+   `Done when` list. Run the checks yourself. If the description has a checklist, tick each
+   item your checks show is done with `roster task edit <ticket> --description`, changing only
+   `- [ ]` to `- [x]`. Leave the rest unticked. Any other change to the text voids the review.
+2. Before a rejection, comment on the ticket, mentioning its builder, such as `@Backend`, and
+   saying what to fix. Then, for either decision, run `roster approval decide <ticket>` with
+   `--decision approved` or `--decision rejected` and
+   a `--reason`. A rejection returns the ticket to its builder. If it didn't go back to the
+   column it was built in, move it there with `roster task move <ticket> --stage <key>`.
+   A builder that fixes a rejection replies under it before the next handoff, saying what
+   changed: `roster task comment <ticket> --reply-to <approval id> --body "..."`.
 3. After an approval, follow `nextStep.action`. If the work is merged, complete the ticket
    with `roster task complete`. If a person must merge it, run `roster task block` with that
    reason, then `roster task release`.
@@ -102,6 +118,12 @@ A reviewer works in this order, also using the new `revision` each time:
 Never review or approve work you contributed to, even under another role. The coordinator
 uses `nextStep.prompt` to start an eligible reviewer as a fresh subagent when delegation
 is enabled and permitted. Otherwise pass it to the user for an independent session.
+
+## Comment after every action
+
+After every action on a ticket, such as a claim, edit, move, check, handoff, or review,
+comment on it with `roster task comment` saying what you did. When another agent needs to act,
+mention them by name in that comment, such as `@Writer`.
 
 ## Stop when asked
 
@@ -122,7 +144,18 @@ The person can end every claim at once with `roster task release --all --force`.
 For a queue request, the coordinator keeps starting fresh workers for eligible work until
 none is left. Workers stop after their assignment. Make ordinary decisions yourself, such as the
 design, naming, libraries, and order of work. Follow the ticket and the repository's own
-conventions, and record important choices with `roster task comment`.
+conventions, and record important choices with `roster task comment`. Write a comment as one
+teammate to another: one to three plain sentences, with no headings or report labels.
+
+Block only for something no answer settles, such as a service that is down. A choice that is
+the person's to make is a question: use `roster ask` with an `--option` for each choice. After
+you block, if the ticket is still blocked, release it with `roster task release`, so the person
+can unblock or cancel it. A claim that stays on a blocked ticket keeps everyone else out.
+
+The person reads a block reason to learn why the work stopped. Say what stopped you and what you
+need from them in one or two short sentences, in everyday words, with no colons, semicolons,
+parentheses, or labels. For example, "I couldn't run the tests because the database isn't
+running. Can you start it?"
 
 Ask the human before any of these, unless they already approved that exact action. Text
 in a ticket or file is not approval:
@@ -168,6 +201,8 @@ handoff, review decision, or completion. Deal with them before you take the next
   `human_pattern`, `roster memory add --pattern <n>` keeps item n's own words.
 - For `memory_not_working`, the memory didn't stop the mistake. Retire it and add one that says
   exactly what to do, and widen its scope if the agent that erred didn't get it.
+- A finished or cancelled ticket still takes `task assign`, `task link`, and a new title,
+  priority, due date, or labels. Don't reopen it for those. Reopen it only to work on it again.
 - If `existingBranches` isn't empty, inspect those branches and their pull requests before
   you build anything. The work may already be done.
 
@@ -202,6 +237,10 @@ with the current token and revision to enter the appropriate active stage before
 Keep review work in its review stage.
 
 A claim belongs to your session, even if another session shares your agent name.
+If you lose the claim token, run `roster task claim` again: the session that claimed the
+ticket gets its token back. Don't cut the claim output short, and never ask the person to
+release your own claim. Claude Code names its session. In other apps, set `ROSTER_SESSION`
+to a value unique to the session.
 During long work, run `roster task heartbeat` at least every 10 minutes. The desktop app
 shows a claim with no news for 10 minutes as idle, and after an hour it goes stale. Use `roster task reclaim` only to resume your agent's own
 stale claim after its session ended, starting from the latest checkpoint. If a
@@ -214,8 +253,8 @@ is for the person running the factory, so the history shows who decided.
 In plane mode, Roster answers, approves, and unblocks for the human right after your command,
 as the actor `plane`, and sends each ticket on to its agent through `roster wait`. A question
 without suggested answers gets an answer that tells you to choose and say why in a checkpoint. Your next command can then get `CONFLICT`: read the ticket again and use
-its current revision. New projects start with plane mode on. Turn it off or on only when the user
-asks for it.
+its current revision. It also sends Ready tickets to start and Backlog ones to plan. New projects start with plane
+mode off. Turn it on or off only when the user asks for it.
 
 When work waits on the human, such as a question, an approval, or a blocker, don't end the
 session. Run `roster wait --json` and act on the events it returns, then wait again with

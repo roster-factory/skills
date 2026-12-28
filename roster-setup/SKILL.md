@@ -81,7 +81,7 @@ instructions, and set the review rules.
 
 ## 5. Settings for the person, and the first tickets
 
-New projects start with plane mode on. Ask whether to keep it on. Some settings are the
+New projects start with plane mode off. Ask whether to turn it on. Some settings are the
 person's to choose: turning plane mode on or off, letting agents merge, and
 removing or loosening a review rule. Roster lets agents change them too, so run such a
 command only when the user has said yes to that exact command in this conversation.
@@ -95,7 +95,7 @@ Agents read the memories that fit them, and anyone can retire one.
 
 For fresh software, offer to turn what they told you into the first tickets in Backlog, with
 the planning agent: `roster task create "<title>" --stage backlog --as <planner> --json`.
-Keep each ticket small, with acceptance criteria, and show the list before you create it.
+Keep each ticket small, with a `Done when` checklist in its description, and show the list before you create it.
 
 Finish with `roster doctor --json`, and tell the user which agents they can start and what to
 say to each one. When agents run in different apps, say which app to open for each role and
@@ -110,6 +110,7 @@ command:
 | ------------------------------ | ------------------------------------------------------------------------- |
 | Add an agent                   | `roster agent create <key> --role "<role>" --instructions-file <path>`    |
 | Change an agent's instructions | `roster agent update <key> --instructions-file <path>`                    |
+| Rename an agent                | `roster agent update <key> --name "<name>"`                               |
 | Require a check                | `roster board stage edit <board> --key <stage> --required-check <name>`   |
 | Require a second agent         | `roster board stage edit <board> --key <stage> --requires-agent-review`   |
 | Require the user's approval    | `roster board stage edit <board> --key <stage> --requires-human-approval` |

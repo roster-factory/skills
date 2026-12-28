@@ -147,9 +147,9 @@ within the app.
 - **When an agent needs you, should Roster decide instead?** Explain what it does: it
   approves work that passed its agent review, answers questions with the first suggested
   answer, and restarts stopped tickets. Reviews and checks still apply.
-- New projects start with plane mode on, so agents don't wait for a click. Recommend keeping
-  it on unless the user wants to see what their agents ask first, or wants to approve work
-  themselves.
+- New projects start with plane mode off. On, agents don't wait for a click and work through
+  the whole board, Backlog included, which spends much more of their plan. Recommend it only when
+  the user wants to step away.
 - If the user wants their own approval and plane mode, point out the conflict: plane mode
   approves for them. Ask which matters more right now. Plane mode can be switched any time,
   from the airplane button in the desktop app, or with `roster plane on` and
