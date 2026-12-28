@@ -81,13 +81,21 @@ instructions, and set the review rules.
 
 ## 5. Settings for the person, and the first tickets
 
+Ask whether they want Roster's default rules or a factory of their own. `roster rule list`
+shows the rules. Only the person turns one off or removes it: give them
+`roster rule set <rule> off --as human`. Settings > Core in the desktop app lists only the
+rules they add.
+Keep rules they add with `roster memory add "<one line>"`.
+
 Always ask where tickets live, and offer all five: Roster only, GitHub Issues, GitLab Issues,
 Linear, or Jira. Suggest one from `git remote get-url origin`, but still ask. Save the answer,
 so the desktop app's Settings > Tickets shows it:
 
 ```sh
-roster template source <none|github|gitlab|linear|jira>
+roster template source <none|github|gitlab|linear|jira> --as <agent>
 ```
+
+Leave `--as` out while the project has no agents.
 
 With a source other than `none`, check that its tool works, such as `gh auth status`, and say
 what to set up if it doesn't. Don't ask for or store its token.
