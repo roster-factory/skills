@@ -100,7 +100,7 @@ Hand finished work to review in this order, using the new `revision` from each r
    endpoint, or open the page. For a UI change, attach a screenshot to the ticket with
    `roster task comment <ticket> --attach <path>`. Never commit it. When `ROSTER_BROWSER_FILE`
    names a file, it holds the path of a browser to open pages with: run that program with
-   `--session <ticket key>`, such as `open <url>`, `snapshot`, `screenshot`, and `close` when you
+   `--session <name>`, where the name is the ticket's `browserSession` in `roster task show`, such as `open <url>`, `snapshot`, `screenshot`, and `close` when you
    are done. Its `skills get core` explains the rest. With no such file, browsing is off. For a bug, show it failing before
    the fix and passing after. For a risky change, state the one fact that makes it safe and prove it
    by running code, not by reading it.
