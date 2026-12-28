@@ -81,6 +81,17 @@ instructions, and set the review rules.
 
 ## 5. Settings for the person, and the first tickets
 
+Always ask where tickets live, and offer all five: Roster only, GitHub Issues, GitLab Issues,
+Linear, or Jira. Suggest one from `git remote get-url origin`, but still ask. Save the answer,
+so the desktop app's Settings > Tickets shows it:
+
+```sh
+roster template source <none|github|gitlab|linear|jira>
+```
+
+With a source other than `none`, check that its tool works, such as `gh auth status`, and say
+what to set up if it doesn't. Don't ask for or store its token.
+
 New projects start with plane mode off. Ask whether to turn it on. Some settings are the
 person's to choose: turning plane mode on or off, letting agents merge, and
 removing or loosening a review rule. Roster lets agents change them too, so run such a

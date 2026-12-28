@@ -51,6 +51,9 @@ agree. If an answer changes an earlier part, go back to it.
    runs, and anything risky to watch for.
 7. **Parallel work, merging, and plane mode.** How many agents work at once, who merges, and
    whether Roster may decide for them.
+8. **Where tickets live.** Always ask, offering Roster only, GitHub Issues, GitLab Issues,
+   Linear, and Jira. Suggest one from the git remote. After applying the setup, save it with
+   `roster template source <none|github|gitlab|linear|jira>`.
 
 The question guide in the `roster-setup` skill has the default and the reasoning for each
 topic. If it isn't installed, run `roster skill print roster-setup`.
